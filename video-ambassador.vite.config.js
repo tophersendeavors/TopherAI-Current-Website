@@ -6,6 +6,7 @@ const webhookHost = "https://topherai.app.n8n.cloud";
 
 export default defineConfig(({ mode }) => ({
   root: process.cwd(),
+  base: "./",
   define: {
     "import.meta.env.VITE_NUANCE_TOKEN_ENDPOINT": JSON.stringify(
       process.env.VITE_NUANCE_TOKEN_ENDPOINT || (mode === "development" ? "/api/nuance-token" : `${webhookHost}${webhookPath}`),
@@ -22,10 +23,10 @@ export default defineConfig(({ mode }) => ({
     },
   },
   build: {
-    outDir: resolve(process.cwd(), "dist/video-ambassador-demo"),
+    outDir: resolve(process.cwd(), "dist/video-ambassador-prototype"),
     emptyOutDir: true,
     rollupOptions: {
-      input: resolve(process.cwd(), "video-ambassador-demo.html"),
+      input: resolve(process.cwd(), "video-ambassador-prototype.html"),
     },
   },
 }));
