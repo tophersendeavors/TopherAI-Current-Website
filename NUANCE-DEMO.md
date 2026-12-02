@@ -8,14 +8,13 @@ The workflow **Topher AI — Video Ambassador Token** is in the **Topher AI Rece
 
 `https://topherai.app.n8n.cloud/webhook/video-ambassador-nuance-token`
 
-The webhook allows requests from TopherAI.com and localhost for development. CORS is a browser policy, not caller authentication; add endpoint access controls before using this beyond the isolated demo.
+The workflow is published and active. Its webhook allows requests from TopherAI.com and localhost for development. CORS is a browser policy, not caller authentication; add endpoint access controls before using this beyond the isolated demo.
 
 ## Run locally
 
 1. From the repository root, run `npm install`.
-2. Publish the n8n workflow when it is safe to expose the endpoint.
-3. Run `npm run dev:ambassador` and open the localhost URL Vite prints.
-4. Allow camera and microphone access and start a call.
+2. Run `npm run dev:ambassador` and open the localhost URL Vite prints.
+3. Allow camera and microphone access and start a call.
 
 Vite proxies the local token request to n8n, so the Nuance key never enters the local page or browser bundle.
 
@@ -27,6 +26,6 @@ For another environment, set `VITE_NUANCE_TOKEN_ENDPOINT` at build time to that 
 
 ## Remaining checks
 
-- The n8n workflow is not active, and the page has not been tested against a live Nuance session.
-- Add endpoint rate limiting or access controls before activation or public deployment.
+- The page has not been tested against a live Nuance session.
+- The active token endpoint has no caller authentication. CORS alone does not prevent direct scripts from requesting tokens; add access controls or rate limiting before broad use.
 - Nuance API preview capacity, account credits/pricing, and commercial licensing still need confirmation.
