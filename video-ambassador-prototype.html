@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161419">
+  <title>Meet Riley — Topher AI</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./topher.css">
+  <link rel="stylesheet" href="./video-ambassador-demo.css">
+</head>
+<body>
+  <main class="amb-page"><div class="amb-wrap">
+    <nav class="amb-nav" aria-label="Main navigation"><a class="amb-brand" href="./index.html"><img src="./assets/topher-heart.svg" alt=""><span>Topher AI</span></a><a class="amb-back" href="./index.html">← Back to Topher AI</a></nav>
+    <header class="amb-intro"><span class="amb-kicker">Intelligence with a pulse</span><h1>Meet Riley.</h1><p>Your interactive AI ambassador. Ask about AI receptionists, video ambassadors, or automated lead assistants. Riley is an AI representative, here to learn about your business and help you explore what fits.</p></header>
+    <section class="amb-grid" aria-label="Riley video ambassador">
+      <div class="amb-stage"><div class="amb-stage-top"><span class="amb-live"><i class="amb-dot" id="liveDot"></i><span id="liveLabel">Ready when you are</span></span><span class="amb-stage-label">Live video conversation</span></div>
+        <div class="amb-video-wrap"><div class="amb-placeholder" id="placeholder"><div class="amb-avatar-mark" aria-hidden="true">R</div><strong>Riley is ready to meet you</strong><p>Start a conversation to connect with Riley. Your browser will ask for microphone and camera access.</p></div><video id="avatarVideo" autoplay playsinline></video><audio class="amb-audio" id="avatarAudio" autoplay></audio><div class="amb-subtitle" id="subtitle" aria-live="polite"></div></div>
+        <div class="amb-error" id="errorBox" role="alert"></div><div class="amb-controls"><button class="amb-button primary" id="startButton">Start conversation</button><button class="amb-button" id="endButton" disabled>End call</button><span class="amb-status" id="status" aria-live="polite">Camera and microphone are off</span></div>
+      </div>
+      <aside class="amb-note" aria-label="Notes from Riley"><div><span class="amb-kicker">On your screen</span><h2 style="margin-top:9px">A note from Riley</h2><p class="amb-note-hint">When you ask Riley to write something down, it can appear here while you talk.</p></div><article class="amb-card" id="noteCard" aria-live="polite"><h3 id="noteTitle"></h3><p id="noteText"></p></article><div class="amb-transcript"><h3>Conversation captions</h3><p id="transcript">Your conversation captions will appear here.</p></div></aside>
+    </section>
+    <footer class="amb-foot">By starting, you allow this page to use your microphone and camera for a live conversation.<br>Riley is an AI representative. Please avoid sharing sensitive personal information.</footer>
+  </div></main>
+  <script type="module" src="./video-ambassador-demo.js"></script>
+</body>
+</html>
