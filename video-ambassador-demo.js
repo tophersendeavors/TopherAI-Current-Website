@@ -117,7 +117,7 @@ startButton.addEventListener("click", async () => {
     endButton.disabled = true;
     setStatus("Ready when you are");
     const message = error?.message || "Unable to start the live conversation.";
-    showError(message.includes("NUANCE_API_KEY") ? "The n8n token endpoint could not access its Nuance credential. Check the inactive demo workflow configuration." : message);
+    showError(message);
   }
 });
 
