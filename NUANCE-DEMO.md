@@ -1,6 +1,6 @@
 # Topher AI Video Ambassador
 
-The standalone page is `video-ambassador-demo.html`. It bundles Nuance's `@nuancelabs/js-sdk` with Vite and calls a dedicated n8n token endpoint. The Nuance API key stays in the existing n8n credential `NUANCE_API_KEY`; the browser receives only the one-use session token.
+The standalone page is `video-ambassador-prototype.html`, matching the isolated `/codex/video-ambassador-prototype.html` route. It bundles Nuance's `@nuancelabs/js-sdk` with Vite and calls a dedicated n8n token endpoint. The Nuance API key stays in the existing n8n credential `NUANCE_API_KEY`; the browser receives only the one-use session token.
 
 ## n8n token workflow
 
@@ -8,7 +8,7 @@ The workflow **Topher AI — Video Ambassador Token** is in the **Topher AI Rece
 
 `https://topherai.app.n8n.cloud/webhook/video-ambassador-nuance-token`
 
-The workflow is currently inactive. Keep it inactive until the public endpoint has suitable rate limiting or access controls. CORS restricts browser origins to TopherAI.com and localhost for development, but CORS alone does not stop direct requests from scripts.
+The webhook allows requests from TopherAI.com and localhost for development. CORS is a browser policy, not caller authentication; add endpoint access controls before using this beyond the isolated demo.
 
 ## Run locally
 
@@ -21,7 +21,7 @@ Vite proxies the local token request to n8n, so the Nuance key never enters the 
 
 ## Build the standalone page
 
-Run `npm run build:ambassador`. The deployable page and its bundled JS/CSS are written to `dist/video-ambassador-demo/`. Copy those output files alongside the existing site files to publish only the separate `/video-ambassador-demo.html` route. The page imports the existing site stylesheet and brand mark.
+Run `npm run build:ambassador`. The deployable page and its bundled JS/CSS are written to `dist/video-ambassador-prototype/`. Copy those output files into the site's `/codex/` directory to serve only `/codex/video-ambassador-prototype.html`. Relative asset paths keep the page's CSS, script, and brand mark beside the standalone page.
 
 For another environment, set `VITE_NUANCE_TOKEN_ENDPOINT` at build time to that environment's token endpoint. This is an endpoint URL, not a secret.
 
