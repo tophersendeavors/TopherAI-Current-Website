@@ -1,28 +1,32 @@
-# Topher AI Video Ambassador demo
+# Topher AI Video Ambassador
 
-This prototype is isolated from the production landing pages at `/video-ambassador-demo.html`. It uses Nuance Live with persona `mira`, Riley's supplied system prompt, and the `show_note` responses tool.
+The standalone page is `video-ambassador-demo.html`. It bundles Nuance's `@nuancelabs/js-sdk` with Vite and calls a dedicated n8n token endpoint. The Nuance API key stays in the existing n8n credential `NUANCE_API_KEY`; the browser receives only the one-use session token.
+
+## n8n token workflow
+
+The workflow **Topher AI — Video Ambassador Token** is in the **Topher AI Receptionist** project. It uses the existing `NUANCE_API_KEY` credential, configures persona `mira` as Riley, and returns the session token. Its webhook is:
+
+`https://topherai.app.n8n.cloud/webhook/video-ambassador-nuance-token`
+
+The workflow is currently inactive. Keep it inactive until the public endpoint has suitable rate limiting or access controls. CORS restricts browser origins to TopherAI.com and localhost for development, but CORS alone does not stop direct requests from scripts.
 
 ## Run locally
 
-1. Install the Nuance browser SDK in the site project and bundle `video-ambassador-demo.js` as an ES module:
+1. From the repository root, run `npm install`.
+2. Publish the n8n workflow when it is safe to expose the endpoint.
+3. Run `npm run dev:ambassador` and open the localhost URL Vite prints.
+4. Allow camera and microphone access and start a call.
 
-   ```sh
-   npm install @nuancelabs/js-sdk
-   ```
+Vite proxies the local token request to n8n, so the Nuance key never enters the local page or browser bundle.
 
-2. From this project directory, start the local demo server with your Nuance key in its environment:
+## Build the standalone page
 
-   ```sh
-   NUANCE_API_KEY='nk_…' node nuance-token-server.js
-   ```
+Run `npm run build:ambassador`. The deployable page and its bundled JS/CSS are written to `dist/video-ambassador-demo/`. Copy those output files alongside the existing site files to publish only the separate `/video-ambassador-demo.html` route. The page imports the existing site stylesheet and brand mark.
 
-3. Open `http://localhost:4179/video-ambassador-demo.html` and allow camera and microphone access.
+For another environment, set `VITE_NUANCE_TOKEN_ENDPOINT` at build time to that environment's token endpoint. This is an endpoint URL, not a secret.
 
-Keep `NUANCE_API_KEY` only in the server environment. The browser receives the one-use Nuance session token. The local server listens on loopback only. For a hosted demo, put the same server behind HTTPS and configure the key in the hosting provider's server-side secrets; do not publish this local server without appropriate access controls and rate limiting.
+## Remaining checks
 
-## Current limits
-
-- This server has no visitor authentication or rate limit; keep it local until those protections are added for any public hosting.
-- `end_user_id` is a fixed prototype visitor identifier.
-- The `show_note` tool is implemented in the browser and only displays a capped, escaped-as-text note.
-- Nuance API preview availability, current account credits/limits, pricing, and commercial licensing need separate confirmation.
+- The n8n workflow is not active, and the page has not been tested against a live Nuance session.
+- Add endpoint rate limiting or access controls before activation or public deployment.
+- Nuance API preview capacity, account credits/pricing, and commercial licensing still need confirmation.
