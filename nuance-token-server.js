@@ -97,6 +97,7 @@ const server = createServer(async (req, res) => {
   const allowed = new Set([
     "/video-ambassador-demo.html",
     "/video-ambassador-demo.js",
+    "/video-ambassador-demo.css",
     "/topher.css",
     "/assets/topher-heart.svg",
     "/favicon.svg",
