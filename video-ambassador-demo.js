@@ -14,6 +14,7 @@ const errorBox = $("errorBox");
 let conversation;
 let finalLines = [];
 let assistantLine = "";
+const tokenEndpoint = import.meta.env.VITE_NUANCE_TOKEN_ENDPOINT || "/api/nuance-token";
 
 function setStatus(text, live = false) {
   statusLabel.textContent = text;
@@ -71,7 +72,7 @@ startButton.addEventListener("click", async () => {
   try {
     conversation = createNuanceConversation({
       token: async () => {
-        const response = await fetch("/api/nuance-token", { method: "POST", headers: { "Content-Type": "application/json" } });
+        const response = await fetch(tokenEndpoint, { method: "POST", headers: { "Content-Type": "application/json" } });
         if (!response.ok) throw new Error(await response.text() || "Could not prepare the live session.");
         return (await response.json()).token;
       },
@@ -116,7 +117,7 @@ startButton.addEventListener("click", async () => {
     endButton.disabled = true;
     setStatus("Ready when you are");
     const message = error?.message || "Unable to start the live conversation.";
-    showError(message.includes("NUANCE_API_KEY") ? "The server is not configured with its Nuance API key yet. Add NUANCE_API_KEY to the server environment, then restart the demo." : message);
+    showError(message.includes("NUANCE_API_KEY") ? "The n8n token endpoint could not access its Nuance credential. Check the inactive demo workflow configuration." : message);
   }
 });
 
