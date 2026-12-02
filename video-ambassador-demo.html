@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161419">
+  <title>Meet Riley — Topher AI</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/topher.css">
+  <style>
+    .amb-page{min-height:100vh;padding:28px clamp(20px,5vw,76px) 48px;background:radial-gradient(850px 600px at 80% 10%,rgba(232,130,107,.12),transparent 70%),var(--bg-0)}
+    .amb-wrap{max-width:1180px;margin:0 auto}.amb-nav{display:flex;justify-content:space-between;align-items:center;padding:4px 0 42px;border-bottom:1px solid var(--line)}
+    .amb-brand{display:flex;align-items:center;gap:11px;font-size:17px;font-weight:700;letter-spacing:-.04em}.amb-brand img{width:31px;height:31px}.amb-back{font-size:13px;color:var(--fg-2);transition:color .2s}.amb-back:hover{color:var(--fg-0)}
+    .amb-intro{padding:56px 0 32px;max-width:740px}.amb-kicker{font:11px var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-hi)}.amb-intro h1{font-size:clamp(38px,6vw,68px);line-height:1.02;letter-spacing:-.055em;font-weight:500;margin:17px 0}.amb-intro p{font-size:17px;color:var(--fg-2);line-height:1.65;max-width:610px}
+    .amb-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(290px,.75fr);gap:20px;align-items:stretch}.amb-stage,.amb-note{border:1px solid var(--line-strong);border-radius:var(--radius-lg);background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012));overflow:hidden}.amb-stage{min-height:490px;display:flex;flex-direction:column}.amb-stage-top{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}.amb-live{display:flex;align-items:center;gap:9px;color:var(--fg-1);font-size:13px}.amb-dot{width:7px;height:7px;background:#71717a;border-radius:50%}.amb-dot.on{background:#72d5a0;box-shadow:0 0 12px #72d5a0}.amb-stage-label{font:10px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--fg-3)}
+    .amb-video-wrap{position:relative;flex:1;min-height:330px;background:radial-gradient(ellipse at 50% 44%,rgba(232,130,107,.12),transparent 48%),#111014;display:grid;place-items:center}.amb-video-wrap video{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}.amb-placeholder{text-align:center;color:var(--fg-2);padding:30px;max-width:400px}.amb-avatar-mark{width:68px;height:68px;border-radius:50%;margin:0 auto 20px;display:grid;place-items:center;background:rgba(232,130,107,.12);border:1px solid rgba(232,130,107,.35);color:var(--accent-hi);font-size:25px}.amb-placeholder strong{display:block;color:var(--fg-0);font-size:20px;font-weight:500;margin-bottom:7px}.amb-placeholder p{font-size:13px;line-height:1.6}.amb-audio{display:none}.amb-subtitle{position:absolute;bottom:18px;left:18px;right:18px;text-align:center;color:white;font-size:14px;text-shadow:0 2px 8px #000;background:linear-gradient(transparent,rgba(0,0,0,.55));padding:20px 12px 8px;pointer-events:none}
+    .amb-controls{padding:16px 20px;display:flex;gap:10px;align-items:center;border-top:1px solid var(--line)}.amb-button{border:1px solid var(--line-strong);border-radius:10px;padding:11px 15px;font-size:13px;transition:.2s}.amb-button:hover:not(:disabled){border-color:var(--accent);background:rgba(232,130,107,.08)}.amb-button.primary{background:var(--accent);border-color:var(--accent);color:#201719;font-weight:700}.amb-button.primary:hover:not(:disabled){background:var(--accent-hi)}.amb-button:disabled{opacity:.4;cursor:not-allowed}.amb-status{margin-left:auto;font-size:12px;color:var(--fg-3)}
+    .amb-note{padding:23px;display:flex;flex-direction:column}.amb-note h2{font-size:18px;font-weight:500;letter-spacing:-.02em}.amb-note .amb-note-hint{font-size:12px;color:var(--fg-3);margin-top:7px;line-height:1.55}.amb-card{margin-top:22px;padding:17px;border:1px solid rgba(232,130,107,.28);background:rgba(232,130,107,.07);border-radius:13px;display:none}.amb-card.show{display:block;animation:card-in .35s ease-out}.amb-card h3{font-size:14px;color:var(--accent-hi);font-weight:600;margin-bottom:8px}.amb-card p{font-size:14px;color:var(--fg-1);line-height:1.55;white-space:pre-wrap}.amb-transcript{margin-top:auto;padding-top:24px}.amb-transcript h3{font:10px var(--font-mono);text-transform:uppercase;letter-spacing:.12em;color:var(--fg-3);margin-bottom:10px}.amb-transcript p{font-size:12px;line-height:1.5;color:var(--fg-2);max-height:130px;overflow:auto;white-space:pre-wrap}
+    .amb-foot{padding-top:24px;text-align:center;color:var(--fg-3);font-size:11px;line-height:1.6}.amb-error{margin:0 20px 16px;padding:11px 13px;border-radius:9px;background:rgba(217,101,90,.1);border:1px solid rgba(217,101,90,.25);color:#f1aaa3;font-size:12px;line-height:1.5;display:none}.amb-error.show{display:block}@keyframes card-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:800px){.amb-grid{grid-template-columns:1fr}.amb-stage{min-height:430px}.amb-note{min-height:230px}.amb-transcript{margin-top:22px}.amb-intro{padding-top:40px}}
+    @media(max-width:480px){.amb-page{padding:18px 16px 34px}.amb-nav{padding-bottom:26px}.amb-intro h1{font-size:42px}.amb-stage{min-height:390px}.amb-video-wrap{min-height:255px}.amb-controls{flex-wrap:wrap}.amb-status{width:100%;margin:4px 0 0}}
+  </style>
+</head>
+<body>
+  <main class="amb-page"><div class="amb-wrap">
+    <nav class="amb-nav" aria-label="Main navigation"><a class="amb-brand" href="/index.html"><img src="/assets/topher-heart.svg" alt=""><span>Topher AI</span></a><a class="amb-back" href="/index.html">← Back to Topher AI</a></nav>
+    <header class="amb-intro"><span class="amb-kicker">Intelligence with a pulse</span><h1>Meet Riley.</h1><p>Your interactive AI ambassador. Ask about AI receptionists, video ambassadors, or automated lead assistants. Riley is an AI representative, here to learn about your business and help you explore what fits.</p></header>
+    <section class="amb-grid" aria-label="Riley video ambassador">
+      <div class="amb-stage"><div class="amb-stage-top"><span class="amb-live"><i class="amb-dot" id="liveDot"></i><span id="liveLabel">Ready when you are</span></span><span class="amb-stage-label">Live video conversation</span></div>
+        <div class="amb-video-wrap"><div class="amb-placeholder" id="placeholder"><div class="amb-avatar-mark" aria-hidden="true">R</div><strong>Riley is ready to meet you</strong><p>Start a conversation to connect with Riley. Your browser will ask for microphone and camera access.</p></div><video id="avatarVideo" autoplay playsinline></video><audio class="amb-audio" id="avatarAudio" autoplay></audio><div class="amb-subtitle" id="subtitle" aria-live="polite"></div></div>
+        <div class="amb-error" id="errorBox" role="alert"></div><div class="amb-controls"><button class="amb-button primary" id="startButton">Start conversation</button><button class="amb-button" id="endButton" disabled>End call</button><span class="amb-status" id="status" aria-live="polite">Camera and microphone are off</span></div>
+      </div>
+      <aside class="amb-note" aria-label="Notes from Riley"><div><span class="amb-kicker">On your screen</span><h2 style="margin-top:9px">A note from Riley</h2><p class="amb-note-hint">When you ask Riley to write something down, it can appear here while you talk.</p></div><article class="amb-card" id="noteCard" aria-live="polite"><h3 id="noteTitle"></h3><p id="noteText"></p></article><div class="amb-transcript"><h3>Conversation captions</h3><p id="transcript">Your conversation captions will appear here.</p></div></aside>
+    </section>
+    <footer class="amb-foot">By starting, you allow this page to use your microphone and camera for a live conversation.<br>Riley is an AI representative. Please avoid sharing sensitive personal information.</footer>
+  </div></main>
+  <script type="module" src="/video-ambassador-demo.js"></script>
+</body>
+</html>
