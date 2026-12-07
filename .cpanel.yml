@@ -81,3 +81,15 @@ deployment:
     - /usr/bin/test -s our-kitchen/assets/images/yo-egg-breakfast-sandwich.png
     - /bin/mkdir -p /home/soluykqf/topherai.com/our-kitchen/assets/images
     - /bin/cp our-kitchen/assets/images/yo-egg-breakfast-sandwich.png /home/soluykqf/topherai.com/our-kitchen/assets/images/yo-egg-breakfast-sandwich.png
+
+    - /usr/bin/test -s our-kitchen/assets/images/yo-egg-breakfast-sandwich-kitchen.png
+    - /bin/mkdir -p /home/soluykqf/topherai.com/our-kitchen/assets/images
+    - /bin/cp our-kitchen/assets/images/yo-egg-breakfast-sandwich-kitchen.png /home/soluykqf/topherai.com/our-kitchen/assets/images/yo-egg-breakfast-sandwich-kitchen.png
+
+    - /usr/bin/test -s our-kitchen/assets/images/andres-biting-sandwich.png
+    - /bin/mkdir -p /home/soluykqf/topherai.com/our-kitchen/assets/images
+    - /bin/cp our-kitchen/assets/images/andres-biting-sandwich.png /home/soluykqf/topherai.com/our-kitchen/assets/images/andres-biting-sandwich.png
+
+    - /usr/bin/test -s our-kitchen/assets/images/yo-egg-sunny-one-kitchen.png
+    - /bin/mkdir -p /home/soluykqf/topherai.com/our-kitchen/assets/images
+    - /bin/cp our-kitchen/assets/images/yo-egg-sunny-one-kitchen.png /home/soluykqf/topherai.com/our-kitchen/assets/images/yo-egg-sunny-one-kitchen.png
