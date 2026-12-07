@@ -10,8 +10,29 @@
 .plan-card{background:linear-gradient(135deg,#254719,#5f8d3d 68%,#244d1c)}
 @media(max-width:900px) and (min-width:601px){.hero{height:clamp(360px,42vw,500px);min-height:360px}.hero .copy{width:min(390px,42vw);max-width:390px}.hero .ctas{flex-direction:column;align-items:flex-start;flex-wrap:wrap}}
 @media(max-width:600px){.hero{height:580px;min-height:580px;display:block;padding-top:276px;background-color:var(--green);background-image:linear-gradient(to bottom,transparent 205px,var(--green) 260px),url('assets/images/hero-couple-clean.jpg');background-size:100% 100%,auto 260px;background-position:center top,64% top;background-repeat:no-repeat}.hero-wrap{width:100%;margin:0;padding:0 24px}.hero .copy{width:100%;max-width:420px;margin:0}.hero h1{font-size:clamp(34px,8vw,42px)}.hero p{font-size:15px;max-width:390px}.hero .ctas{flex-direction:row;flex-wrap:wrap;gap:9px}.hero .pill{font-size:12px;padding:10px 13px;white-space:normal}}
+
+/* Refined banner typography and palette for the approved hero photo. */
+@media (min-width: 601px) {
+  .hero-wrap { padding-left: max(24px, 7vw, calc((100vw - 1688px)/2)); }
+  .hero .copy { width: min(690px, 40vw); max-width: 690px; }
+  .hero .eyebrow { color: #36382d; font-size: clamp(13px, .95vw, 17px); }
+  .hero h1 { color: #2d2727; font-size: clamp(48px, 4vw, 76px); line-height: 1.02; letter-spacing: -.055em; text-wrap: balance; }
+  .hero h1 .hero-title-accent { color: #36382d; }
+  .hero p { color: #2d2727; font-size: clamp(18px, 1.15vw, 22px); line-height: 1.38; max-width: 650px; }
+  .hero .pill.outline { color: #36382d; border-color: #36382d; }
+}
+@media (max-width: 900px) and (min-width: 601px) {
+  .hero-wrap { padding-left: 5vw; }
+  .hero .copy { width: min(470px, 48vw); max-width: 470px; }
+  .hero h1 { font-size: clamp(44px, 5.2vw, 58px); }
+  .hero p { font-size: 17px; }
+}
+@media (max-width: 600px) {
+  .hero .eyebrow, .hero h1, .hero h1 .hero-title-accent, .hero p { color: #fff; }
+  .hero .pill.outline { color: #fff; border-color: rgba(255,255,255,.88); }
+}
 </style></head><body><header class="top wrap"><a class="brand" href="#"><span class="leaf">◢</span><span>plant based together.<small style="display:block;letter-spacing:.2em;font-size:10px">CHRIS & ANDRÉS</small></span></a><nav><a class="active" href="#">Home</a><a href="#recipes">Recipes</a><a href="#plans">Meal Plans</a><a href="#videos">Videos</a><a href="#reviews">Product Reviews</a><a href="#story">Our Story</a></nav><div class="actions"><button class="lang" id="en">EN</button><button class="lang" id="es">ES</button><a class="follow" href="#videos">♪ Follow</a></div></header>
-<section class="hero"><div class="hero-wrap"><div class="copy"><div class="eyebrow">— CALIFORNIA MEETS PERÚ —</div><h1>Two cultures.<br>One kitchen.</h1><p>Join Chris & Andrés as we cook delicious vegan recipes, plan real meals, try new plant-based products and share our life together.</p><div class="ctas"><a class="pill light" href="#videos">▶ Watch our latest video</a><a class="pill outline" href="#plans">Explore this week’s menu</a></div></div></div></section>
+<section class="hero"><div class="hero-wrap"><div class="copy"><div class="eyebrow">— CALIFORNIA MEETS PERÚ —</div><h1><span>Two cultures.</span><br><span class="hero-title-accent">One kitchen.</span></h1><p>Join Chris & Andrés as we cook delicious vegan recipes, plan real meals, try new plant-based products and share our life together.</p><div class="ctas"><a class="pill light" href="#videos">▶ Watch our latest video</a><a class="pill outline" href="#plans">Explore this week’s menu</a></div></div></div></section>
 <div class="features wrap"><div class="feature"><span class="leaf">♧</span><div><b>100% Vegan</b><small>Delicious plant-based recipes</small></div></div><div class="feature"><span class="leaf">♜</span><div><b>Weekly Meal Plans</b><small>Food, grocery lists & budgets</small></div></div><div class="feature"><span class="leaf">▷</span><div><b>Cooking Videos</b><small>Step-by-step on TikTok & more</small></div></div><div class="feature"><span class="leaf">♡</span><div><b>Our Journey</b><small>Food, travel, culture & life</small></div></div></div>
 <main class="wrap"><section id="plans" class="section"><div class="menu-layout"><div><div class="title-row"><div><h2>This Week’s Menu</h2><p class="sub">December 19–25 · The Christmas Edition · Vegan · Serves two</p></div><a href="#weekly">View full meal plan →</a></div><div class="cards" id="featured"></div><div class="week" id="days"></div></div><aside class="plan-card"><div><span class="eyebrow">WEEKLY PLAN</span><h2>Plan, Cook<br>& Save.</h2><p>Complete weekly menus, recipes, grocery lists and a practical budget for two.</p><a class="pill light" href="#weekly">See the full plan →</a></div></aside></div></section>
 <section id="videos" class="section"><div class="title-row"><div><h2>Latest from Our Kitchen</h2><p class="sub">Cooking, taste tests, hauls and everyday life.</p></div><a href="#videos">♪ Watch on TikTok →</a></div><div class="videos" id="videoList"></div></section>
