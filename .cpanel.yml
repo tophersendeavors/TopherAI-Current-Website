@@ -70,3 +70,7 @@ deployment:
     - /bin/cp our-kitchen/lomo-saltado.jpg /home/soluykqf/topherai.com/our-kitchen/lomo-saltado.jpg
     - /usr/bin/test -s our-kitchen/chocolate-mousse.jpg
     - /bin/cp our-kitchen/chocolate-mousse.jpg /home/soluykqf/topherai.com/our-kitchen/chocolate-mousse.jpg
+
+    - /usr/bin/test -s our-kitchen/assets/images/hero-couple-clean.jpg
+    - /bin/mkdir -p /home/soluykqf/topherai.com/our-kitchen/assets/images
+    - /bin/cp our-kitchen/assets/images/hero-couple-clean.jpg /home/soluykqf/topherai.com/our-kitchen/assets/images/hero-couple-clean.jpg
