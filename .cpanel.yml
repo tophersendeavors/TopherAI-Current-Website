@@ -59,3 +59,14 @@ deployment:
     - /usr/bin/test -s our-kitchen/index.html
     - /bin/mkdir -p /home/soluykqf/topherai.com/our-kitchen
     - /bin/cp our-kitchen/index.html /home/soluykqf/topherai.com/our-kitchen/index.html
+
+    - /usr/bin/test -s our-kitchen/IMG_2807.JPG
+    - /bin/cp our-kitchen/IMG_2807.JPG /home/soluykqf/topherai.com/our-kitchen/IMG_2807.JPG
+    - /usr/bin/test -s our-kitchen/eggs-benedict.jpg
+    - /bin/cp our-kitchen/eggs-benedict.jpg /home/soluykqf/topherai.com/our-kitchen/eggs-benedict.jpg
+    - /usr/bin/test -s our-kitchen/chicken-caesar-wraps.jpg
+    - /bin/cp our-kitchen/chicken-caesar-wraps.jpg /home/soluykqf/topherai.com/our-kitchen/chicken-caesar-wraps.jpg
+    - /usr/bin/test -s our-kitchen/lomo-saltado.jpg
+    - /bin/cp our-kitchen/lomo-saltado.jpg /home/soluykqf/topherai.com/our-kitchen/lomo-saltado.jpg
+    - /usr/bin/test -s our-kitchen/chocolate-mousse.jpg
+    - /bin/cp our-kitchen/chocolate-mousse.jpg /home/soluykqf/topherai.com/our-kitchen/chocolate-mousse.jpg
