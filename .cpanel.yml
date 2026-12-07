@@ -77,3 +77,7 @@ deployment:
     - /usr/bin/test -s our-kitchen/assets/images/yo-egg-sunny-one.png
     - /bin/mkdir -p /home/soluykqf/topherai.com/our-kitchen/assets/images
     - /bin/cp our-kitchen/assets/images/yo-egg-sunny-one.png /home/soluykqf/topherai.com/our-kitchen/assets/images/yo-egg-sunny-one.png
+
+    - /usr/bin/test -s our-kitchen/assets/images/yo-egg-breakfast-sandwich.png
+    - /bin/mkdir -p /home/soluykqf/topherai.com/our-kitchen/assets/images
+    - /bin/cp our-kitchen/assets/images/yo-egg-breakfast-sandwich.png /home/soluykqf/topherai.com/our-kitchen/assets/images/yo-egg-breakfast-sandwich.png
