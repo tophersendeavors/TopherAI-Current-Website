@@ -14,18 +14,18 @@
 /* Refined banner typography and palette for the approved hero photo. */
 @media (min-width: 601px) {
   .hero-wrap { padding-left: max(24px, 7vw, calc((100vw - 1688px)/2)); }
-  .hero .copy { width: min(690px, 40vw); max-width: 690px; }
+  .hero .copy { width: min(690px, 34vw); max-width: 690px; }
   .hero .eyebrow { color: #36382d; font-size: clamp(13px, .95vw, 17px); }
   .hero h1 { color: #2d2727; font-size: clamp(48px, 4vw, 76px); line-height: 1.02; letter-spacing: -.055em; text-wrap: balance; }
   .hero h1 .hero-title-accent { color: #36382d; }
-  .hero p { color: #2d2727; font-size: clamp(18px, 1.15vw, 22px); line-height: 1.38; max-width: 650px; }
+  .hero p { color: #2d2727; font-size: clamp(18px, 1.15vw, 22px); line-height: 1.38; max-width: min(650px, 31vw); }
   .hero .pill.outline { color: #36382d; border-color: #36382d; }
 }
 @media (max-width: 900px) and (min-width: 601px) {
   .hero-wrap { padding-left: 5vw; }
-  .hero .copy { width: min(470px, 48vw); max-width: 470px; }
+  .hero .copy { width: min(390px, 44vw); max-width: 390px; }
   .hero h1 { font-size: clamp(44px, 5.2vw, 58px); }
-  .hero p { font-size: 17px; }
+  .hero p { font-size: 17px; max-width: min(390px, 42vw); }
 }
 @media (max-width: 600px) {
   .hero .eyebrow, .hero h1, .hero h1 .hero-title-accent, .hero p { color: #fff; }
