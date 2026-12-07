@@ -5,7 +5,7 @@
 
 /* Hero composition: keep the copy in the intentionally open left side of the banner. */
 .hero{background-image:url('assets/images/hero-couple-clean.jpg');background-position:center center;background-size:cover}
-.hero-wrap{width:min(1688px,100%);margin:0 auto;padding:0 clamp(24px,5vw,90px)}
+.hero-wrap{width:100%;max-width:none;margin:0;padding:0 max(24px,6vw,calc((100vw - 1688px)/2))}
 .hero .copy{width:min(470px,42vw);max-width:470px;margin:0;position:relative;z-index:2}
 .plan-card{background:linear-gradient(135deg,#254719,#5f8d3d 68%,#244d1c)}
 @media(max-width:900px) and (min-width:601px){.hero{height:clamp(360px,42vw,500px);min-height:360px}.hero .copy{width:min(390px,42vw);max-width:390px}.hero .ctas{flex-direction:column;align-items:flex-start;flex-wrap:wrap}}
