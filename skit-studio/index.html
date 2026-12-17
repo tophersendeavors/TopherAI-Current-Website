@@ -1,0 +1,1103 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><meta name="robots" content="noindex,nofollow" /><meta
+    name="referrer"
+    content="no-referrer"
+  /><meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://wvhnfnmndtnkjrhxfqbf.supabase.co; img-src data:; base-uri 'none'; form-action 'none'"
+  />
+  <title>Take Two • Chris & Andrés</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f7f5ef;
+      color: #272238;
+      font:
+        15px/1.5 system-ui,
+        sans-serif;
+      --ink: #292139;
+      --pop: #ff7766;
+      --line: #dedbd4;
+    }
+    header,
+    .row,
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header {
+      padding: 18px 5%;
+      background: var(--ink);
+      color: white;
+    }
+    strong,
+    h1,
+    h2 {
+      font-family: Georgia, serif;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+      margin: 0;
+    }
+    strong {
+      font-size: 30px;
+    }
+    i {
+      color: var(--pop);
+    }
+    header span {
+      font-size: 13px;
+      color: #ece3ef;
+    }
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+      color: inherit;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: white;
+      padding: 11px 13px;
+      min-width: 0;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: 0.15s;
+    }
+    button:hover {
+      box-shadow: 0 2px 10px #29213920;
+      border-color: #947b94;
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+    .primary {
+      background: var(--ink);
+      color: #fff;
+      border: 0;
+      padding: 14px 21px;
+    }
+    .hot {
+      background: var(--pop);
+      color: #241e2e;
+      border: 0;
+      padding: 14px 21px;
+    }
+    input,
+    textarea,
+    select {
+      width: 100%;
+      margin: 5px 0 13px;
+    }
+    textarea {
+      resize: vertical;
+      field-sizing: content;
+      min-height: 60px;
+    }
+    label {
+      font-weight: 600;
+      font-size: 13px;
+    }
+    label > * {
+      font-weight: 400;
+      font-size: 15px;
+    }
+    small,
+    p {
+      color: #696373;
+    }
+    small {
+      font-size: 13px;
+    }
+    .push {
+      margin-left: auto;
+    }
+    h1 {
+      font-size: clamp(40px, 5vw, 68px);
+    }
+    h2 {
+      font-size: 33px;
+      margin-bottom: 15px;
+    }
+    main {
+      max-width: 1240px;
+      padding: 36px 4%;
+      margin: auto;
+    }
+    .paper {
+      background: white;
+      padding: clamp(18px, 3vw, 34px);
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      box-shadow: 0 6px 18px #29213905;
+      min-width: 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(245px, 31%) minmax(0, 1fr);
+      gap: 24px;
+      margin: 25px 0;
+      align-items: start;
+    }
+    .two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .k {
+      font: 700 11px system-ui;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #965145;
+      margin: 0 0 11px;
+    }
+    #gate {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      align-items: center;
+      gap: 7%;
+      margin: 6vh auto;
+      max-width: 970px;
+    }
+    #gate h1 {
+      font-size: clamp(52px, 6.8vw, 90px);
+    }
+    #gate p {
+      max-width: 390px;
+      font-size: 17px;
+    }
+    #gate .paper {
+      padding: 36px;
+    }
+    #art {
+      max-width: 260px;
+      display: block;
+      margin: 0 0 28px;
+    }
+    nav {
+      gap: 20px;
+      border-bottom: 1px solid var(--line);
+      margin: 16px 0 20px;
+    }
+    nav button {
+      border: none;
+      background: none;
+      padding: 12px 0;
+      border-radius: 0;
+      color: #716b78;
+    }
+    nav button.on {
+      color: var(--ink);
+      box-shadow: inset 0 -3px var(--pop);
+    }
+    .entry {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 6px 0;
+      padding: 13px;
+      background: #fff;
+    }
+    .entry.on {
+      background: #ffe6de;
+      border-color: #ffb8a7;
+    }
+    .entry small {
+      display: block;
+      font-weight: 400;
+      margin-top: 4px;
+    }
+    .pill {
+      border-radius: 30px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #e4efe8;
+      color: #34624d;
+    }
+    .bad {
+      color: #a13421;
+      background: #ffebe2;
+    }
+    .speech {
+      display: grid;
+      grid-template-columns: 106px 1fr;
+      gap: 14px;
+      align-items: start;
+      border-bottom: 1px solid #eeeae5;
+      padding: 13px 0;
+    }
+    .speech select {
+      background: #f1ebfc;
+      border: 0;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .speech .peach {
+      background: #ffe6de;
+    }
+    .speech textarea,
+    .speech input {
+      margin: 0;
+      padding: 5px;
+      border-color: transparent;
+    }
+    .speech textarea {
+      font: 21px/1.4 Georgia;
+      min-height: 42px;
+    }
+    .speech input {
+      color: #746d7a;
+      font-size: 13px;
+      font-style: italic;
+    }
+    .speech textarea:hover,
+    .speech input:hover {
+      border-color: var(--line);
+    }
+    .plain {
+      border: 0;
+      background: transparent;
+      font-size: 13px;
+      padding: 6px;
+      color: #756677;
+    }
+    #out {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    #msg {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: 90%;
+      padding: 14px 24px;
+      background: var(--ink);
+      color: white;
+      border-radius: 14px;
+      z-index: 3;
+    }
+    #msg:empty,
+    [hidden] {
+      display: none !important;
+    }
+    a {
+      color: #624087;
+      overflow-wrap: anywhere;
+    }
+    .wide {
+      width: 100%;
+    }
+    .title {
+      font: 32px Georgia;
+      letter-spacing: -0.04em;
+      padding: 0;
+      border: 0;
+      margin-bottom: 0;
+    }
+    .sp {
+      margin-top: 19px;
+    }
+    details {
+      margin-top: 18px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    #logout {
+      background: none;
+      color: white;
+      border-color: #635871;
+    }
+    #brief {
+      max-width: 740px;
+      margin: 32px auto;
+    }
+    .box {
+      background: #f7f4ee;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    #steps {
+      color: #7e443a;
+      font-size: 14px;
+    }
+    #shelf {
+      max-height: 60vh;
+      overflow: auto;
+    }
+    @media (max-width: 750px) {
+      #gate,
+      .grid {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        margin: 15px 0;
+        gap: 20px;
+      }
+      #art {
+        width: 140px;
+        margin: 12px 0;
+      }
+      #gate .paper {
+        padding: 22px;
+      }
+      main {
+        padding: 18px 4%;
+      }
+      header span {
+        display: none;
+      }
+      .speech {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .speech select {
+        max-width: 125px;
+        margin: 0;
+      }
+      .speech textarea {
+        font-size: 19px;
+      }
+      #shelf {
+        max-height: 155px;
+      }
+      nav {
+        gap: 14px;
+      }
+      nav button {
+        font-size: 13px;
+      }
+      .two {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+    }
+  </style>
+  <header>
+    <svg
+      width="35"
+      height="35"
+      viewBox="0 0 40 40"
+      fill="none"
+      stroke="#ff8877"
+      stroke-width="3"
+    >
+      <path d="M4 16h32v19H4zM4 16L2 9l31-6 2 7zM11 8l5 6m5-8 5 6" />
+      <path d="M17 21l8 5-8 5z" fill="#ff8877" /></svg
+    ><strong>Take <i>Two</i></strong
+    ><span> &nbsp; / &nbsp; Chris & Andrés</span
+    ><button id="logout" class="push" hidden>Sign out</button>
+  </header>
+  <main>
+    <section id="gate">
+      <div>
+        <svg
+          id="art"
+          viewBox="0 0 280 132"
+          fill="none"
+          stroke="#292139"
+          stroke-width="3"
+          stroke-linejoin="round"
+        >
+          <g transform="rotate(-8 80 60)">
+            <path
+              fill="#ff8877"
+              d="M14 20Q14 8 28 8H152Q165 8 165 22V80Q165 93 151 93H69L36 115L40 93H27Q14 93 14 79Z"
+            />
+            <path
+              d="M43 41h87M43 59h58"
+              stroke-width="6"
+              stroke-linecap="round"
+            />
+          </g>
+          <g transform="rotate(7 190 78)">
+            <path
+              fill="#d6c7fc"
+              d="M113 50Q113 35 128 35H245Q258 35 258 49V94Q258 105 245 105H230L234 125L203 105H128Q113 105 113 91Z"
+            />
+            <path
+              fill="#292139"
+              d="M155 70a4 4 0 1 1-8 0 4 4 0 1 1 8 0M225 70a4 4 0 1 1-8 0 4 4 0 1 1 8 0"
+            />
+            <path d="M174 72q11 19 24 0" stroke-linecap="round" />
+          </g>
+          <path d="M191 21l7-15m5 21 17-12M180 19l-2-12" />
+        </svg>
+        <div class="k">Chris & Andrés &nbsp; / &nbsp; Private studio</div>
+        <h1>The writers’<br />room<i>.</i></h1>
+        <p>
+          Find a setup, land the punchline, and leave three seconds for the
+          kiss.
+        </p>
+      </div>
+      <form id="login" class="paper">
+        <h2>Welcome back</h2>
+        <p>Sign in with your Topher AI or shop admin account.</p>
+        <label
+          >Email<input
+            type="email"
+            required
+            id="email"
+            autocomplete="username" /></label
+        ><label
+          >Password<input
+            required
+            type="password"
+            id="pass"
+            autocomplete="current-password" /></label
+        ><button class="primary wide">Open studio &nbsp; →</button>
+        <p id="authError" role="alert"></p>
+        <small>Private workspace · Topher AI</small>
+      </form>
+    </section>
+    <section hidden id="room">
+      <div class="row">
+        <h1>Writers’ room<i>.</i></h1>
+        <button id="newBtn" class="hot push">＋ New skit</button>
+      </div>
+      <form id="brief" class="paper" hidden>
+        <div class="k">
+          01 Research &nbsp; / &nbsp; 02 Write &nbsp; / &nbsp; 03 Edit
+        </div>
+        <h2>What’s the setup?</h2>
+        <label
+          >Topic or creative brief<textarea
+            id="topic"
+            maxlength="900"
+            placeholder="Chris tries to take Andrés out for a spontaneous dinner. Or leave this blank to surprise me."
+          ></textarea>
+        </label>
+        <div class="two">
+          <label
+            >Last laugh<select id="punchline">
+              <option>Chris</option>
+              <option>Andres</option>
+              <option>Either</option>
+            </select></label
+          ><label
+            >Tone<select id="tone">
+              <option>Dry and affectionate</option>
+              <option>Playful roast</option>
+              <option>Romantic misdirection</option>
+              <option>Physical comedy</option>
+            </select></label
+          ><label
+            >Dialogue<select id="language">
+              <option>English</option>
+              <option>Spanish</option>
+              <option>Spanglish</option>
+            </select></label
+          ><label
+            >Length<select id="seconds">
+              <option>15</option>
+              <option>10</option>
+              <option>20</option>
+              <option>30</option>
+            </select></label
+          >
+        </div>
+        <p>
+          <small
+            >Each run searches the web, writes an original scene and edits it.
+            Uses your OpenAI API account. No video generation or posting.</small
+          >
+        </p>
+        <div class="row">
+          <button class="primary" id="run">Research & write →</button
+          ><button type="button" id="back">Back</button>
+        </div>
+        <p id="steps" role="status"></p>
+      </form>
+      <div id="desk" class="grid">
+        <aside>
+          <div class="row">
+            <b>Script library</b><small id="count" class="push"></small>
+          </div>
+          <input
+            id="search"
+            placeholder="Search scripts…"
+            aria-label="Search scripts"
+          />
+          <div id="shelf"></div>
+        </aside>
+        <article class="paper">
+          <div id="empty">Choose New skit to get started.</div>
+          <div id="work" hidden>
+            <div class="row">
+              <span class="k" id="stamp"></span
+              ><select
+                style="width: auto"
+                class="push"
+                id="status"
+                aria-label="Production status"
+              >
+                <option>Draft</option>
+                <option>Ready</option>
+                <option>Filmed</option>
+                <option>Posted</option>
+                <option>Pass</option>
+              </select>
+            </div>
+            <input class="title" id="title" aria-label="Script title" />
+            <nav id="tabs"></nav>
+            <div id="out"></div>
+            <div class="row sp">
+              <button id="copy" class="primary">Copy script</button
+              ><button id="save">Save changes</button><small id="saved"></small>
+            </div>
+            <details>
+              <summary>Give the writer notes</summary>
+              <textarea
+                id="feedback"
+                placeholder="Keep the setup. Give Chris a sharper comeback."
+              ></textarea
+              ><button id="rewrite">Rewrite as a new draft</button>
+            </details>
+            <details>
+              <summary>Production & credits</summary>
+              <p>
+                Log 15-second HappyWan takes manually. These counts never
+                trigger a render.
+              </p>
+              <div class="two">
+                <label
+                  >Slow takes × 90<input
+                    id="slow"
+                    type="number"
+                    min="0" /></label
+                ><label
+                  >Fast takes × 135<input id="fast" type="number" min="0"
+                /></label>
+              </div>
+              <b id="cost"></b>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <div id="msg" role="status"></div>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      base = "https://wvhnfnmndtnkjrhxfqbf.supabase.co",
+      apikey = "sb_publishable_aZzf01QkS8Tp1IGtKTtJVA_cZKwy-WW";
+    let rows = [],
+      row,
+      d,
+      page = 0,
+      dirty = false,
+      busy = false,
+      timer,
+      session = JSON.parse(sessionStorage.takeTwo || "null");
+    const say = (s) => {
+      clearTimeout(timer);
+      $("msg").textContent = s;
+      timer = setTimeout(() => ($("msg").textContent = ""), 4600);
+    };
+    function remember(a) {
+      session = {
+        access_token: a.access_token,
+        refresh_token: a.refresh_token,
+        expires_at: a.expires_at,
+      };
+      sessionStorage.takeTwo = JSON.stringify(session);
+    }
+    async function auth(type, body) {
+      const r = await fetch(base + "/auth/v1/token?grant_type=" + type, {
+        method: "POST",
+        headers: { apikey, "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      if (!r.ok) throw Error("Check your sign-in details and try again.");
+      remember(await r.json());
+    }
+    async function api(action, params = {}) {
+      if (!session) throw Error("Sign in again.");
+      if (session.expires_at < Date.now() / 1000 + 90)
+        await auth("refresh_token", { refresh_token: session.refresh_token });
+      const r = await fetch(base + "/functions/v1/skit-studio", {
+        method: "POST",
+        headers: {
+          authorization: "Bearer " + session.access_token,
+          "Content-Type": "application/json",
+          apikey,
+        },
+        body: JSON.stringify({ action, ...params }),
+      });
+      const a = await r.json();
+      if (!r.ok) throw Error(a.error || "Request failed. Try again.");
+      return a;
+    }
+    function lock(on) {
+      busy = on;
+      for (let id of ["desk", "brief", "newBtn", "logout", "login"])
+        $(id).inert = on;
+    }
+    async function openRoom() {
+      lock(true);
+      try {
+        rows = await api("list");
+        $("room").hidden = $("logout").hidden = false;
+        $("gate").hidden = true;
+        if (rows.length) select(rows[0]);
+        else start();
+      } catch (e) {
+        $("authError").textContent = e.message;
+        sessionStorage.removeItem("takeTwo");
+      } finally {
+        lock(false);
+      }
+    }
+    $("login").onsubmit = async (e) => {
+      e.preventDefault();
+      $("authError").textContent = "Signing in…";
+      lock(true);
+      try {
+        await auth("password", {
+          email: $("email").value.trim(),
+          password: $("pass").value,
+        });
+        $("pass").value = "";
+        await openRoom();
+      } catch (e) {
+        $("authError").textContent = e.message;
+      } finally {
+        lock(false);
+      }
+    };
+    const leave = () => !dirty || confirm("Discard unsaved changes?");
+    $("logout").onclick = async () => {
+      if (!leave()) return;
+      sessionStorage.removeItem("takeTwo");
+      try {
+        await fetch(base + "/auth/v1/logout?scope=local", {
+          method: "POST",
+          headers: { apikey, authorization: "Bearer " + session.access_token },
+        });
+      } finally {
+        dirty = false;
+        location.reload();
+      }
+    };
+    window.onbeforeunload = (e) => {
+      if (dirty || busy) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    };
+    const el = (tag, text, cls) => {
+      let x = document.createElement(tag);
+      if (text != null) x.textContent = text;
+      if (cls) x.className = cls;
+      return x;
+    };
+    function button(text, fn, cls) {
+      let b = el("button", text, cls);
+      b.type = "button";
+      b.onclick = fn;
+      return b;
+    }
+    function shelf() {
+      $("shelf").replaceChildren();
+      $("count").textContent = rows.length + " scripts";
+      for (let r of rows.filter((r) =>
+        JSON.stringify([r.data.title, r.data.lines, r.data.status])
+          .toLowerCase()
+          .includes($("search").value.toLowerCase()),
+      )) {
+        let b = button(
+          r.data.title,
+          () => {
+            if (leave()) select(r);
+          },
+          "entry" + (row === r ? " on" : ""),
+        );
+        b.append(
+          el(
+            "small",
+            r.data.status +
+              " · " +
+              r.data.brief.seconds +
+              "s · " +
+              new Date(r.created_at).toLocaleDateString(),
+          ),
+        );
+        $("shelf").append(b);
+      }
+      if (!$("shelf").children.length)
+        $("shelf").textContent = "No matching scripts.";
+    }
+    $("search").oninput = shelf;
+    function select(r) {
+      row = r;
+      d = structuredClone(r.data);
+      page = 0;
+      dirty = false;
+      $("saved").textContent = "Saved";
+      $("work").hidden = false;
+      $("empty").hidden = true;
+      $("brief").hidden = true;
+      $("desk").hidden = false;
+      $("feedback").value = "";
+      $("stamp").textContent =
+        d.brief.language + "  /  " + d.brief.seconds + " seconds";
+      for (let key of ["title", "status", "fast", "slow"]) {
+        $(key).value = d[key] ?? 0;
+        $(key).oninput = () => {
+          d[key] = $(key).value;
+          changed();
+        };
+      }
+      shelf();
+      render();
+    }
+    function changed() {
+      dirty = true;
+      $("saved").textContent = "Unsaved";
+      meter();
+    }
+    function meter() {
+      $("cost").textContent =
+        Math.max(0, d.fast || 0) * 135 +
+        Math.max(0, d.slow || 0) * 90 +
+        " credits used";
+      if (page) return;
+      let n = d.lines.reduce(
+          (a, l) => a + l.line.trim().split(/\s+/).filter(Boolean).length,
+          0,
+        ),
+        s = Math.ceil(n / 2.6) + 3;
+      $("pace").textContent =
+        n +
+        " words · ~" +
+        s +
+        "s with kiss" +
+        (s > d.brief.seconds ? " · Shorten dialogue" : "");
+      $("pace").className = "pill" + (s > d.brief.seconds ? " bad" : "");
+    }
+    const names = ["Script", "HappyWan", "TikTok", "Research"],
+      display = (w) => (w === "Andres" ? "Andrés" : "Chris");
+    function output() {
+      const spoken = d.lines
+        .map((l) => display(l.who) + " (" + l.delivery + '): "' + l.line + '"')
+        .join("\n\n");
+      const end =
+        "A quiet beat. The listener gives a tiny sideways glance. Andres leans over and kisses Chris on the cheek. Chris lets a small smile slip. Reserve the final three seconds for this.";
+      if (page === 0)
+        return d.title + "\n\n" + d.scene + "\n\n" + spoken + "\n\n" + end;
+      if (page === 1)
+        return (
+          "@Chris and @Andres. Preserve both saved identities. Chris, 53, 5 feet 11 inches, 190 lbs, shaved head and short salt-and-pepper beard, broader build. Andres, 21, 5 feet 9 inches, 114 lbs, very slender. Standing on level ground Chris is two inches taller.\n\n" +
+          d.scene +
+          "\n\nSingle continuous eye-level medium two-shot, natural smartphone footage. Subtle expressions, no theatrical gestures. Only the speaker lip-syncs. Keep voices distinct throughout.\n\n" +
+          d.lines
+            .map(
+              (l) =>
+                "@" +
+                l.who +
+                " (" +
+                (l.who === "Chris"
+                  ? "mature American male voice"
+                  : "young adult male voice with a natural Peruvian accent") +
+                ", " +
+                l.delivery +
+                ') says "' +
+                l.line +
+                '"',
+            )
+            .join("\n\n") +
+          "\n\n" +
+          end +
+          " Real time, no slow motion, music, subtitles or text overlays."
+        )
+          .replace(/[“”]/g, '"')
+          .replace(/[’‘]/g, "'");
+      if (page === 2) return d.caption + "\n\n" + d.tags;
+      return (
+        d.research.text + "\n\n" + d.research.links.map((l) => l.url).join("\n")
+      );
+    }
+    async function copy(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        say("Copied to clipboard");
+      } catch {
+        prompt("Select and copy this text", text);
+      }
+    }
+    function field(obj, key, caption, parent, short = false) {
+      let l = el("label", caption),
+        x = el(short ? "input" : "textarea");
+      x.value = obj[key] || "";
+      x.setAttribute("aria-label", caption || key);
+      x.oninput = () => {
+        obj[key] = x.value;
+        changed();
+      };
+      l.append(x);
+      parent.append(l);
+    }
+    function render() {
+      const o = $("out");
+      o.replaceChildren();
+      $("tabs").replaceChildren(
+        ...names.map((n, i) =>
+          button(
+            n,
+            () => {
+              page = i;
+              render();
+            },
+            page === i ? "on" : "",
+          ),
+        ),
+      );
+      $("copy").textContent = [
+        "Copy script",
+        "Copy prompt",
+        "Copy caption + tags",
+        "Copy research",
+      ][page];
+      if (!page) {
+        const pace = el("span");
+        pace.id = "pace";
+        o.append(pace);
+        d.lines.forEach((l, i) => {
+          const line = el("div", null, "speech"),
+            left = el("div"),
+            right = el("div"),
+            s = el("select");
+          s.setAttribute("aria-label", "Speaker " + (i + 1));
+          for (let w of ["Chris", "Andres"])
+            s.add(new Option(display(w), w, false, w === l.who));
+          s.className = l.who === "Chris" ? "peach" : "";
+          s.onchange = () => {
+            l.who = s.value;
+            render();
+            changed();
+          };
+          left.append(
+            s,
+            button(
+              "Remove",
+              () => {
+                if (d.lines.length <= 2) return say("Keep at least two lines.");
+                d.lines.splice(i, 1);
+                render();
+                changed();
+              },
+              "plain",
+            ),
+          );
+          field(l, "line", "", right);
+          field(l, "delivery", "", right, true);
+          line.append(left, right);
+          o.append(line);
+        });
+        o.append(
+          button(
+            "＋ Add line",
+            () => {
+              d.lines.push({
+                who: d.lines.at(-1).who === "Chris" ? "Andres" : "Chris",
+                delivery: "casually",
+                line: "",
+              });
+              render();
+              changed();
+            },
+            "plain",
+          ),
+          el("p", "Ending · Andrés kisses Chris on the cheek.", "box"),
+        );
+        field(d, "scene", "Scene & wardrobe", o);
+        o.append(el("small", d.note));
+      } else if (page === 1) {
+        o.append(
+          el(
+            "p",
+            "Select both saved characters in HappyWan’s @ menu. Check the pasted mentions are linked before generating.",
+            "box",
+          ),
+          el("div", output()),
+        );
+      } else if (page === 2) {
+        for (let [k, v] of Object.entries({
+          cover: "Cover title",
+          caption: "Caption",
+          tags: "Hashtags",
+          comment: "Pinned comment",
+        })) {
+          let bar = el("div", null, "row");
+          bar.append(
+            el("b", v),
+            button("Copy", () => copy(d[k]), "push plain"),
+          );
+          o.append(bar);
+          field(d, k, "", o);
+        }
+      } else {
+        o.append(
+          el(
+            "b",
+            "Web notes · " + new Date(d.research.date).toLocaleDateString(),
+          ),
+          el(
+            "p",
+            d.research.text.replace(/\[([^\]]+)\]\(https?:[^)]+\)/g, "$1"),
+          ),
+          el("b", "Sources"),
+        );
+        for (let l of d.research.links) {
+          if (!/^https:\/\//i.test(l.url)) continue;
+          let a = el("a", l.title || l.url);
+          a.href = l.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          o.append(el("br"), a);
+        }
+        o.append(
+          el(
+            "p",
+            "Search summaries may miss context. Check the originals before citing them.",
+          ),
+        );
+      }
+      meter();
+    }
+    $("copy").onclick = () => copy(output());
+    async function save() {
+      if (!d.title.trim() || d.lines.some((l) => !l.line.trim()))
+        throw Error("Add a title and finish each line.");
+      const result = await api("save", { id: row?.id, data: d });
+      if (!result?.id) throw Error("Could not save. Try again.");
+      rows = [result, ...rows.filter((r) => r.id !== result.id)];
+      row = result;
+      dirty = false;
+      $("saved").textContent = "Saved";
+      shelf();
+    }
+    $("save").onclick = async () => {
+      lock(true);
+      try {
+        await save();
+        say("Changes saved");
+      } catch (e) {
+        say(e.message);
+      } finally {
+        lock(false);
+      }
+    };
+    function start() {
+      $("desk").hidden = true;
+      $("brief").hidden = false;
+      $("steps").textContent = "";
+      $("topic").focus();
+    }
+    $("newBtn").onclick = () => {
+      start();
+    };
+    $("back").onclick = () => {
+      $("desk").hidden = false;
+      $("brief").hidden = true;
+    };
+    let pending = {};
+    async function pipeline(rewrite) {
+      const status = $("steps");
+      lock(true);
+      let progress = (s) => {
+        status.textContent = s;
+        if (rewrite) $("rewrite").textContent = s;
+      };
+      try {
+        if (dirty) await save();
+        const brief = rewrite
+          ? d.brief
+          : Object.fromEntries(
+              ["topic", "tone", "punchline", "language", "seconds"].map((k) => [
+                k,
+                $(k).value.trim(),
+              ]),
+            );
+        if (!brief.topic)
+          brief.topic =
+            "Fresh everyday couple comedy in LA, an unexpected small domestic moment";
+        const key = JSON.stringify(brief);
+        if (key !== pending.key || rewrite) pending = { key };
+        let research = rewrite ? d.research : pending.research;
+        if (!research) {
+          progress("1 of 3 · Searching for comedy references…");
+          research = pending.research = await api("research", {
+            brief: { topic: brief.topic },
+          });
+        }
+        let draft = rewrite
+          ? { title: d.title, lines: d.lines, scene: d.scene }
+          : pending.draft;
+        if (!draft) {
+          progress("2 of 3 · Writing the scene…");
+          draft = pending.draft = await api("write", {
+            brief: {
+              ...brief,
+              avoid: rows
+                .slice(0, 20)
+                .map((r) => [r.data.title, r.data.lines.at(-1)?.line]),
+            },
+            research,
+          });
+        }
+        progress("Editing the punchline and timing…");
+        const final = await api("edit", {
+          brief,
+          research,
+          draft,
+          feedback: rewrite
+            ? $("feedback").value || "Try a different, stronger punchline."
+            : "",
+        });
+        const data = {
+          ...final,
+          brief,
+          research,
+          status: "Draft",
+          fast: 0,
+          slow: 0,
+        };
+        const result = await api("save", { data });
+        rows.unshift(result);
+        $("search").value = "";
+        pending = {};
+        select(result);
+        say("New draft saved");
+      } catch (e) {
+        progress(e.message);
+        say(e.message);
+      } finally {
+        lock(false);
+        $("rewrite").textContent = "Rewrite as a new draft";
+      }
+    }
+    $("brief").onsubmit = (e) => {
+      e.preventDefault();
+      pipeline(false);
+    };
+    $("rewrite").onclick = () => pipeline(true);
+    if (session) openRoom();
+  </script>
+</html>
