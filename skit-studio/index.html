@@ -507,7 +507,7 @@
         </label>
         <div class="two">
           <label
-            >Last laugh<select id="punchline">
+            >Last speaker<select id="punchline">
               <option>Chris</option>
               <option>Andres</option>
               <option>Either</option>
@@ -517,6 +517,7 @@
               <option>Dry and affectionate</option>
               <option>Playful roast</option>
               <option>Romantic misdirection</option>
+              <option>Heartfelt romance</option>
               <option>Physical comedy</option>
             </select></label
           ><label
@@ -534,6 +535,13 @@
             </select></label
           >
         </div>
+        <label
+          >Ending<select id="ending">
+            <option value="auto">Let the writer decide</option>
+            <option value="visual">Visual reveal</option>
+            <option value="spoken">Spoken payoff</option>
+          </select></label
+        >
         <p>
           <small
             >Each run searches the web, writes an original scene and edits it.
@@ -826,12 +834,12 @@
           (a, l) => a + l.line.trim().split(/\s+/).filter(Boolean).length,
           0,
         ),
-        s = Math.ceil(n / 2.6) + 3;
+        s = Math.ceil(n / 2.6) + (d.payoff === "visual" ? 5 : 3);
       $("pace").textContent =
         n +
         " words · ~" +
         s +
-        "s with kiss" +
+        (d.payoff === "visual" ? "s with reveal and kiss" : "s with kiss") +
         (s > d.brief.seconds ? " · Shorten dialogue" : "");
       $("pace").className = "pill" + (s > d.brief.seconds ? " bad" : "");
     }
@@ -841,21 +849,36 @@
       const spoken = d.lines
         .map((l) => display(l.who) + " (" + l.delivery + '): "' + l.line + '"')
         .join("\n\n");
+      const visual = d.payoff === "visual";
+      const opening =
+        d.opening ||
+        (d.staging === "call"
+          ? "Stable two-city split screen, each person on his own phone camera."
+          : "Single continuous eye-level medium two-shot.");
+      const start =
+        d.scene + "\n\n" + (visual ? "SHOT 1 — SETUP\n" : "") + opening;
+      const finish =
+        (visual
+          ? "SHOT 2 — SILENT REVEAL\nImmediately after the last spoken word, hold this reveal for two seconds. " +
+            d.reveal +
+            "\n\nSHOT 3 — REACTION\n"
+          : "") + (d.reaction ? d.reaction + " " : "");
       const end =
         d.staging === "call"
           ? "Hold the split screen. Andres blows a kiss toward his phone. Chris gives a small smile. Leave three seconds for this."
-          : "A quiet beat. The listener gives a tiny sideways glance. Andres leans over and kisses Chris on the cheek. Chris lets a small smile slip. Reserve the final three seconds for this.";
+          : (d.reaction
+              ? ""
+              : "A quiet beat. The listener gives a tiny sideways glance. ") +
+            "Andres leans over and kisses Chris on the cheek. Chris lets a small smile slip. Reserve the final three seconds for this.";
       if (page === 0)
-        return d.title + "\n\n" + d.scene + "\n\n" + spoken + "\n\n" + end;
+        return (
+          d.title + "\n\n" + start + "\n\n" + spoken + "\n\n" + finish + end
+        );
       if (page === 1)
         return (
           "@Chris and @Andres. Preserve both saved identities. Chris, 53, 5 feet 11 inches, 190 lbs, shaved head and short salt-and-pepper beard, broader build. Andres, 21, 5 feet 9 inches, 114 lbs, very slender. Standing on level ground Chris is two inches taller.\n\n" +
-          d.scene +
-          "\n\n" +
-          (d.staging === "call"
-            ? "Stable two-city split screen, each person on his own phone camera,"
-            : "Single continuous eye-level medium two-shot,") +
-          " natural smartphone footage. Subtle expressions, no theatrical gestures. Only the speaker lip-syncs. Keep voices distinct throughout.\n\n" +
+          start +
+          " Natural smartphone footage. Subtle expressions, no theatrical gestures. Only the speaker lip-syncs. Keep voices distinct throughout.\n\n" +
           d.lines
             .map(
               (l) =>
@@ -873,8 +896,9 @@
             )
             .join("\n\n") +
           "\n\n" +
+          finish +
           end +
-          " Real time, no slow motion, music, subtitles or text overlays."
+          " No extra dialogue. Maintain consistent positions, wardrobe, light and movement. Real time, no slow motion, music, subtitles or text overlays."
         )
           .replace(/[“”]/g, '"')
           .replace(/[’‘]/g, "'");
@@ -986,6 +1010,26 @@
           ),
         );
         field(d, "scene", "Scene & wardrobe", o);
+        if (d.opening)
+          field(
+            d,
+            "opening",
+            d.payoff === "visual"
+              ? "Shot 1 · Setup and framing"
+              : "Camera framing",
+            o,
+          );
+        if (d.payoff === "visual")
+          field(d, "reveal", "Shot 2 · Silent reveal (2 seconds)", o);
+        if (d.reaction)
+          field(
+            d,
+            "reaction",
+            d.payoff === "visual"
+              ? "Shot 3 · Reaction before the kiss"
+              : "Reaction before the kiss",
+            o,
+          );
         o.append(el("small", d.note));
       } else if (page === 1) {
         o.append(
@@ -1091,10 +1135,14 @@
         const brief = rewrite
           ? d.brief
           : Object.fromEntries(
-              ["topic", "tone", "punchline", "language", "seconds"].map((k) => [
-                k,
-                $(k).value.trim(),
-              ]),
+              [
+                "topic",
+                "tone",
+                "punchline",
+                "language",
+                "seconds",
+                "ending",
+              ].map((k) => [k, $(k).value.trim()]),
             );
         if (!brief.topic)
           brief.topic =
@@ -1103,13 +1151,27 @@
         if (key !== pending.key || rewrite) pending = { key };
         let research = rewrite ? d.research : pending.research;
         if (!research) {
-          progress("1 of 3 · Searching for comedy references…");
+          progress("1 of 3 · Searching for short scenes…");
           research = pending.research = await api("research", {
-            brief: { topic: brief.topic },
+            brief: {
+              topic: brief.topic,
+              ending: brief.ending,
+              tone: brief.tone,
+              punchline: brief.punchline,
+            },
           });
         }
         let draft = rewrite
-          ? { title: d.title, lines: d.lines, scene: d.scene }
+          ? {
+              title: d.title,
+              lines: d.lines,
+              scene: d.scene,
+              staging: d.staging,
+              opening: d.opening,
+              payoff: d.payoff,
+              reveal: d.reveal,
+              reaction: d.reaction,
+            }
           : pending.draft;
         if (!draft) {
           progress("2 of 3 · Writing the scene…");
@@ -1123,13 +1185,14 @@
             research,
           });
         }
-        progress("Editing the punchline and timing…");
+        progress("Reviewing the ending and timing…");
         const final = await api("edit", {
           brief,
           research,
           draft,
           feedback: rewrite
-            ? $("feedback").value || "Try a different, stronger punchline."
+            ? $("feedback").value ||
+              "Try a stronger ending that fits the scene."
             : "",
         });
         const data = {
