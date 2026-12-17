@@ -469,8 +469,30 @@
     <section hidden id="room">
       <div class="row">
         <h1>Writers’ room<i>.</i></h1>
-        <button id="newBtn" class="hot push">＋ New skit</button>
+        <button id="bibleBtn" class="push">Our story</button
+        ><button id="newBtn" class="hot">＋ New skit</button>
       </div>
+      <dialog
+        id="bible"
+        style="width: min(740px, 95%); max-height: 88vh; color: inherit"
+        class="paper"
+      >
+        <form id="storyForm">
+          <div class="k">Series bible · Private</div>
+          <h2>Our story</h2>
+          <p>
+            The researcher, writer and editor use these notes for future
+            scripts. Web search gets a general topic only. Your private notes go
+            to the AI writing service.
+          </p>
+          <div id="storyFields"></div>
+          <div class="row">
+            <button id="storySave" class="primary">Save story</button
+            ><button type="button" id="cancelStory">Cancel</button
+            ><span id="storyState" role="status"></span>
+          </div>
+        </form>
+      </dialog>
       <form id="brief" class="paper" hidden>
         <div class="k">
           01 Research &nbsp; / &nbsp; 02 Write &nbsp; / &nbsp; 03 Edit
@@ -562,6 +584,27 @@
               ><button id="save">Save changes</button><small id="saved"></small>
             </div>
             <details>
+              <summary>How did this joke land?</summary>
+              <p>
+                Save feedback here to guide future skits. Rewrites keep the
+                original in your library.
+              </p>
+              <label
+                >Verdict<select id="rating">
+                  <option value="">Unrated</option>
+                  <option>Landed</option>
+                  <option>Missed</option>
+                  <option>Confusing</option>
+                </select></label
+              ><label
+                >What should we remember?<textarea
+                  maxlength="500"
+                  id="lesson"
+                  placeholder="The quiet look worked. Give Chris the comeback more often."
+                ></textarea></label
+              ><button id="rememberBtn">Save feedback</button>
+            </details>
+            <details>
               <summary>Give the writer notes</summary>
               <textarea
                 id="feedback"
@@ -646,7 +689,7 @@
     }
     function lock(on) {
       busy = on;
-      for (let id of ["desk", "brief", "newBtn", "logout", "login"])
+      for (let id of ["desk", "brief", "bibleBtn", "newBtn", "logout", "login"])
         $(id).inert = on;
     }
     async function openRoom() {
@@ -732,6 +775,7 @@
           el(
             "small",
             r.data.status +
+              (r.data.rating ? " · " + r.data.rating : "") +
               " · " +
               r.data.brief.seconds +
               "s · " +
@@ -757,8 +801,8 @@
       $("feedback").value = "";
       $("stamp").textContent =
         d.brief.language + "  /  " + d.brief.seconds + " seconds";
-      for (let key of ["title", "status", "fast", "slow"]) {
-        $(key).value = d[key] ?? 0;
+      for (let key of ["title", "status", "fast", "slow", "rating", "lesson"]) {
+        $(key).value = d[key] ?? (["fast", "slow"].includes(key) ? 0 : "");
         $(key).oninput = () => {
           d[key] = $(key).value;
           changed();
@@ -798,14 +842,20 @@
         .map((l) => display(l.who) + " (" + l.delivery + '): "' + l.line + '"')
         .join("\n\n");
       const end =
-        "A quiet beat. The listener gives a tiny sideways glance. Andres leans over and kisses Chris on the cheek. Chris lets a small smile slip. Reserve the final three seconds for this.";
+        d.staging === "call"
+          ? "Hold the split screen. Andres blows a kiss toward his phone. Chris gives a small smile. Leave three seconds for this."
+          : "A quiet beat. The listener gives a tiny sideways glance. Andres leans over and kisses Chris on the cheek. Chris lets a small smile slip. Reserve the final three seconds for this.";
       if (page === 0)
         return d.title + "\n\n" + d.scene + "\n\n" + spoken + "\n\n" + end;
       if (page === 1)
         return (
           "@Chris and @Andres. Preserve both saved identities. Chris, 53, 5 feet 11 inches, 190 lbs, shaved head and short salt-and-pepper beard, broader build. Andres, 21, 5 feet 9 inches, 114 lbs, very slender. Standing on level ground Chris is two inches taller.\n\n" +
           d.scene +
-          "\n\nSingle continuous eye-level medium two-shot, natural smartphone footage. Subtle expressions, no theatrical gestures. Only the speaker lip-syncs. Keep voices distinct throughout.\n\n" +
+          "\n\n" +
+          (d.staging === "call"
+            ? "Stable two-city split screen, each person on his own phone camera,"
+            : "Single continuous eye-level medium two-shot,") +
+          " natural smartphone footage. Subtle expressions, no theatrical gestures. Only the speaker lip-syncs. Keep voices distinct throughout.\n\n" +
           d.lines
             .map(
               (l) =>
@@ -830,7 +880,10 @@
           .replace(/[’‘]/g, "'");
       if (page === 2) return d.caption + "\n\n" + d.tags;
       return (
-        d.research.text + "\n\n" + d.research.links.map((l) => l.url).join("\n")
+        (d.research.angle ? d.research.angle + "\n\n" : "") +
+        d.research.text +
+        "\n\n" +
+        d.research.links.map((l) => l.url).join("\n")
       );
     }
     async function copy(text) {
@@ -924,7 +977,13 @@
             },
             "plain",
           ),
-          el("p", "Ending · Andrés kisses Chris on the cheek.", "box"),
+          el(
+            "p",
+            d.staging === "call"
+              ? "Ending · Andrés blows a kiss toward his phone."
+              : "Ending · Andrés kisses Chris on the cheek.",
+            "box",
+          ),
         );
         field(d, "scene", "Scene & wardrobe", o);
         o.append(el("small", d.note));
@@ -953,6 +1012,8 @@
           field(d, k, "", o);
         }
       } else {
+        if (d.research.angle)
+          o.append(el("b", "Our angle"), el("p", d.research.angle, "box"));
         o.append(
           el(
             "b",
@@ -1037,7 +1098,7 @@
             );
         if (!brief.topic)
           brief.topic =
-            "Fresh everyday couple comedy in LA, an unexpected small domestic moment";
+            "Pick one fresh moment from our story. Vary the setting and avoid previous jokes.";
         const key = JSON.stringify(brief);
         if (key !== pending.key || rewrite) pending = { key };
         let research = rewrite ? d.research : pending.research;
@@ -1098,6 +1159,55 @@
       pipeline(false);
     };
     $("rewrite").onclick = () => pipeline(true);
+    $("rememberBtn").onclick = () => $("save").click();
+    const sections = {
+      story: "How we met & life together",
+      chris: "Chris",
+      andres: "Andrés",
+      beats: "Recurring moments & signature ending",
+      taste: "What lands and what misses",
+      limits: "Off limits",
+    };
+    let profileDraft;
+    $("bibleBtn").onclick = async () => {
+      lock(true);
+      try {
+        profileDraft = await api("story");
+        $("storyFields").replaceChildren();
+        for (const [k, label] of Object.entries(sections)) {
+          const box = el("label", label),
+            t = el("textarea");
+          t.value = profileDraft[k];
+          t.maxLength = 2400;
+          t.rows = 5;
+          t.oninput = () => (profileDraft[k] = t.value);
+          box.append(t);
+          $("storyFields").append(box);
+        }
+        $("storyState").textContent = "";
+        $("bible").showModal();
+        $("bible").scrollTop = 0;
+      } catch (e) {
+        say(e.message);
+      } finally {
+        lock(false);
+      }
+    };
+    $("cancelStory").onclick = () => $("bible").close();
+    $("storyForm").onsubmit = async (e) => {
+      e.preventDefault();
+      $("storySave").disabled = true;
+      try {
+        await api("storySave", { data: profileDraft });
+        pending = {};
+        $("bible").close();
+        say("Story saved for future scripts");
+      } catch (err) {
+        $("storyState").textContent = err.message;
+      } finally {
+        $("storySave").disabled = false;
+      }
+    };
     if (session) openRoom();
   </script>
 </html>
