@@ -942,9 +942,24 @@
         (s > d.brief.seconds ? " · Shorten dialogue" : "");
       $("pace").className = "pill" + (s > d.brief.seconds ? " bad" : "");
     }
-    const names = ["Script", "HappyWan", "TikTok", "Research"],
+    const names = ["Script", "HappyWan", "TikTok", "Suno", "Research"],
       display = (w) => (w === "Andres" ? "Andrés" : "Chris");
+    function music() {
+      const seconds = Number(d.brief.seconds);
+      const visual = d.payoff === "visual";
+      const holiday = /christmas|holiday lights|navidad/i.test([d.scene,d.situation,d.title].join(" "));
+      const gentle = /sweet|tender|romantic|warm/i.test(d.brief.tone);
+      const cue = d.musicCue || (gentle ? "Tender, 88 BPM, intimate felt piano." : "Playful, 98 BPM, light pizzicato accents.");
+      return [
+        "Instrumental background score for a " + seconds + "-second couple skit. " + cue,
+        "Acoustic pop with a gentle bossa nova pulse. Open immediately with a four-note nylon guitar motif (G A B G, short short long long), soft upright bass and brushed percussion.",
+        holiday ? "A hint of Christmas bells." : "",
+        "Keep the mix sparse under spoken voices. Thin out near " + (seconds-(visual?5:3)) + " seconds for the " + (visual?"silent reveal. A soft musical accent as it lands.":"punchline."),
+        "Reprise the motif softly over the final three seconds for the " + (d.staging==="call"?"blown kiss.":"cheek kiss.") + " Resolve cleanly. No vocals or humming."
+      ].filter(Boolean).join(" ");
+    }
     function output() {
+      if (page === 3) return music();
       const spoken = d.lines
         .map((l) => display(l.who) + " (" + l.delivery + '): "' + l.line + '"')
         .join("\n\n");
@@ -975,14 +990,14 @@
         );
       if (page === 1)
         return (
-          "@Chris and @Andres. Preserve both saved identities. Chris, 53, 5 feet 11 inches, 190 lbs, shaved head and short salt-and-pepper beard, broader build. Andres, 21, 5 feet 9 inches, 114 lbs, very slender. Standing on level ground Chris is two inches taller.\n\n" +
+          "@chris and @andres. Preserve both saved identities. Chris, 53, 5 feet 11 inches, 190 lbs, shaved head and short salt-and-pepper beard, broader build. Andres, 21, 5 feet 9 inches, 114 lbs, very slender. Standing on level ground Chris is two inches taller.\n\n" +
           start +
           " Natural smartphone footage. Subtle expressions, no theatrical gestures. Only the speaker lip-syncs. Keep voices distinct throughout.\n\n" +
           d.lines
             .map(
               (l) =>
                 "@" +
-                l.who +
+                l.who.toLowerCase() +
                 " (" +
                 (l.who === "Chris"
                   ? "mature American male voice"
@@ -1048,6 +1063,7 @@
         "Copy script",
         "Copy prompt",
         "Copy description + tags",
+        "Copy Suno prompt",
         "Copy research",
       ][page];
       if (!page) {
@@ -1155,6 +1171,15 @@
           o.append(bar);
           field(d, k, "", o);
         }
+      } else if (page === 3) {
+        const title = d.musicTitle || d.title;
+        const exclude = "Vocals, singing, humming, spoken word, heavy drums, dramatic orchestration, cartoon effects, laugh tracks, long intros";
+        for (const [label, value] of [["Song title",title],["Style prompt",music()],["Exclude styles",exclude]]) {
+          const bar = el("div", null, "row");
+          bar.append(el("b",label),button("Copy",()=>copy(value),"push plain"));
+          o.append(bar,el("p",value,"box"));
+        }
+        o.append(el("b","Suggested settings"),el("p","Instrumental on · Weirdness 20% · Style Influence 85%"),el("small","Generate in Suno separately. Trim to "+d.brief.seconds+" seconds and align the ending with the kiss in your edit."));
       } else {
         if (d.research.angle)
           o.append(el("b", "Our angle"), el("p", d.research.angle, "box"));
