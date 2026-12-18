@@ -388,6 +388,73 @@
         gap: 0;
       }
     }
+    #cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 295px), 1fr));
+      gap: 16px;
+      align-items: start;
+      margin: 20px auto;
+    }
+    #cards article {
+      padding: 22px;
+    }
+    #cards h2 {
+      font-size: 28px;
+    }
+    #cards .words {
+      font: 20px/1.35 Georgia;
+      margin: 4px 0 17px;
+      color: var(--ink);
+    }
+    #cards .who {
+      font-size: 12px;
+      color: #875244;
+      font-weight: bold;
+    }
+    #cards .tip {
+      white-space: pre-wrap;
+      font-size: 14px;
+    }
+    #chooser {
+      max-width: 440px;
+      margin: 0;
+    }
+    #board {
+      margin-top: 24px;
+    }
+    #cards .one {
+      max-width: 690px;
+      margin: auto;
+      width: 100%;
+    }
+    #web {
+      width: auto;
+      accent-color: var(--ink);
+    }
+    #process {
+      position: sticky;
+      top: 10px;
+      z-index: 4;
+      background: #292139;
+      color: white;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    #process:empty {
+      display: none;
+    }
+    #cards button {
+      margin-top: 10px;
+    }
+    #cards .box {
+      margin-top: 10px;
+    }
+    #cards summary {
+      font-size: 14px;
+    }
+    #board .k {
+      margin-top: 16px;
+    }
   </style>
   <header>
     <svg
@@ -470,6 +537,7 @@
       <div class="row">
         <h1>Writers’ room<i>.</i></h1>
         <button id="bibleBtn" class="push">Our story</button
+        ><button id="ideas">Script choices</button
         ><button id="newBtn" class="hot">＋ New skit</button>
       </div>
       <dialog
@@ -493,9 +561,26 @@
           </div>
         </form>
       </dialog>
+      <p id="process" role="status"></p>
+      <section hidden id="board">
+        <div class="row">
+          <h2>Script choices</h2>
+          <button id="libraryBtn" class="push">Production library</button>
+        </div>
+        <div class="row">
+          <select id="chooser" aria-label="Saved sets"></select
+          ><button id="more">Write 3 more</button>
+        </div>
+        <p id="summary"></p>
+        <div id="cards"></div>
+        <details id="refs">
+          <summary>Research sources</summary>
+          <div id="sourceList"></div>
+        </details>
+      </section>
       <form id="brief" class="paper" hidden>
         <div class="k">
-          01 Research &nbsp; / &nbsp; 02 Write &nbsp; / &nbsp; 03 Edit
+          01 Write &nbsp; / &nbsp; 02 Choose &nbsp; / &nbsp; 03 Produce
         </div>
         <h2>What’s the setup?</h2>
         <label
@@ -544,12 +629,16 @@
         >
         <p>
           <small
-            >Each run searches the web, writes an original scene and edits it.
-            Uses your OpenAI API account. No video generation or posting.</small
+            >Astra writes three scripts. Choose one before creating the HappyWan
+            prompt and TikTok copy. Uses your OpenAI API account. No video
+            generation or posting.</small
           >
         </p>
         <div class="row">
-          <button class="primary" id="run">Research & write →</button
+          <label class="wide"
+            ><input type="checkbox" id="web" /> Use web research for
+            inspiration</label
+          ><button class="primary" id="run">Write 3 scripts →</button
           ><button type="button" id="back">Back</button>
         </div>
         <p id="steps" role="status"></p>
@@ -613,12 +702,12 @@
               ><button id="rememberBtn">Save feedback</button>
             </details>
             <details>
-              <summary>Give the writer notes</summary>
+              <summary>Give Astra notes</summary>
               <textarea
                 id="feedback"
                 placeholder="Keep the setup. Give Chris a sharper comeback."
               ></textarea
-              ><button id="rewrite">Rewrite as a new draft</button>
+              ><button id="rewrite">Send notes to Astra</button>
             </details>
             <details>
               <summary>Production & credits</summary>
@@ -697,7 +786,16 @@
     }
     function lock(on) {
       busy = on;
-      for (let id of ["desk", "brief", "bibleBtn", "newBtn", "logout", "login"])
+      for (let id of [
+        "desk",
+        "board",
+        "ideas",
+        "brief",
+        "bibleBtn",
+        "newBtn",
+        "logout",
+        "login",
+      ])
         $(id).inert = on;
     }
     async function openRoom() {
@@ -797,6 +895,7 @@
     }
     $("search").oninput = shelf;
     function select(r) {
+      $("board").hidden = true;
       row = r;
       d = structuredClone(r.data);
       page = 0;
@@ -948,7 +1047,7 @@
       $("copy").textContent = [
         "Copy script",
         "Copy prompt",
-        "Copy caption + tags",
+        "Copy description + tags",
         "Copy research",
       ][page];
       if (!page) {
@@ -1043,7 +1142,8 @@
       } else if (page === 2) {
         for (let [k, v] of Object.entries({
           cover: "Cover title",
-          caption: "Caption",
+          ...(d.hook ? { hook: "Opening hook" } : {}),
+          caption: "TikTok description",
           tags: "Hashtags",
           comment: "Pinned comment",
         })) {
@@ -1109,119 +1209,218 @@
         lock(false);
       }
     };
+    let batches = [],
+      activeSet;
+    function view(id) {
+      for (const k of ["brief", "board", "desk"]) $(k).hidden = k !== id;
+      window.scrollTo(0, 0);
+    }
+    async function task(label, fn) {
+      if (busy) return;
+      lock(true);
+      $("process").textContent = label;
+      try {
+        if (dirty) await save();
+        await fn();
+        $("process").textContent = "";
+      } catch (err) {
+        $("process").textContent = err.message;
+        say(err.message);
+      } finally {
+        lock(false);
+      }
+    }
     function start() {
-      $("desk").hidden = true;
-      $("brief").hidden = false;
+      view("brief");
       $("steps").textContent = "";
       $("topic").focus();
     }
-    $("newBtn").onclick = () => {
-      start();
-    };
-    $("back").onclick = () => {
-      $("desk").hidden = false;
-      $("brief").hidden = true;
-    };
-    let pending = {};
-    async function pipeline(rewrite) {
-      const status = $("steps");
-      lock(true);
-      let progress = (s) => {
-        status.textContent = s;
-        if (rewrite) $("rewrite").textContent = s;
-      };
-      try {
-        if (dirty) await save();
-        const brief = rewrite
-          ? d.brief
-          : Object.fromEntries(
-              [
-                "topic",
-                "tone",
-                "punchline",
-                "language",
-                "seconds",
-                "ending",
-              ].map((k) => [k, $(k).value.trim()]),
-            );
-        if (!brief.topic)
-          brief.topic =
-            "Pick one fresh moment from our story. Vary the setting and avoid previous jokes.";
-        const key = JSON.stringify(brief);
-        if (key !== pending.key || rewrite) pending = { key };
-        let research = rewrite ? d.research : pending.research;
-        if (!research) {
-          progress("1 of 3 · Searching for short scenes…");
-          research = pending.research = await api("research", {
-            brief: {
-              topic: brief.topic,
-              ending: brief.ending,
-              tone: brief.tone,
-              punchline: brief.punchline,
-            },
-          });
+    $("newBtn").onclick = start;
+    $("back").onclick = () => view(activeSet ? "board" : "desk");
+    $("libraryBtn").onclick = () => view("desk");
+    $("ideas").onclick = () =>
+      task("Loading saved scripts…", async () => {
+        batches = await api("pitches");
+        if (!batches.length) {
+          start();
+          $("steps").textContent =
+            "Write your first three scripts to start a collection.";
+          return;
         }
-        let draft = rewrite
-          ? {
-              title: d.title,
-              lines: d.lines,
-              scene: d.scene,
-              staging: d.staging,
-              opening: d.opening,
-              payoff: d.payoff,
-              reveal: d.reveal,
-              reaction: d.reaction,
-            }
-          : pending.draft;
-        if (!draft) {
-          progress("2 of 3 · Writing the scene…");
-          draft = pending.draft = await api("write", {
-            brief: {
-              ...brief,
-              avoid: rows
-                .slice(0, 20)
-                .map((r) => [r.data.title, r.data.lines.at(-1)?.line]),
-            },
-            research,
-          });
-        }
-        progress("Reviewing the ending and timing…");
-        const final = await api("edit", {
-          brief,
-          research,
-          draft,
-          feedback: rewrite
-            ? $("feedback").value ||
-              "Try a stronger ending that fits the scene."
-            : "",
-        });
-        const data = {
-          ...final,
-          brief,
-          research,
-          status: "Draft",
-          fast: 0,
-          slow: 0,
-        };
-        const result = await api("save", { data });
-        rows.unshift(result);
-        $("search").value = "";
-        pending = {};
-        select(result);
-        say("New draft saved");
-      } catch (e) {
-        progress(e.message);
-        say(e.message);
-      } finally {
-        lock(false);
-        $("rewrite").textContent = "Rewrite as a new draft";
+        board(batches[0]);
+      });
+    $("chooser").onchange = () =>
+      board(batches.find((b) => b.id === $("chooser").value));
+    $("more").onclick = () => pitch(activeSet.data.brief);
+    const compact = (d) => ({
+      title: d.title,
+      lines: d.lines.map(({ who, line }) => ({ who, line })),
+      situation: d.situation || d.scene,
+      staging: d.staging,
+      payoff: d.payoff || "spoken",
+      reveal: d.reveal || "",
+    });
+    function pitch(brief, draft, feedback) {
+      return task(
+        draft
+          ? "Astra is revising this script…"
+          : brief.web
+            ? "Researching and writing three options…"
+            : "Astra is writing three different scenes…",
+        async () => {
+          const batch = await api("pitch", { brief, draft, feedback });
+          if (!batches.length) {
+            try {
+              batches = await api("pitches");
+            } catch {}
+          }
+          batches = [batch, ...batches.filter((b) => b.id !== batch.id)];
+          board(batch);
+        },
+      );
+    }
+    function board(batch) {
+      activeSet = batch;
+      view("board");
+      const { options, brief, research } = batch.data;
+      $("chooser").replaceChildren(
+        ...batches.map(
+          (b) =>
+            new Option(
+              new Date(b.created_at).toLocaleString([], {
+                month: "short",
+                day: "numeric",
+                hour: "numeric",
+                minute: "2-digit",
+              }) +
+                " · " +
+                b.data.options[0].title +
+                (b.data.options.length === 1 ? " · Revision" : ""),
+              b.id,
+              false,
+              b.id === batch.id,
+            ),
+        ),
+      );
+      $("summary").textContent = [
+        brief.tone,
+        brief.seconds + "s",
+        brief.language,
+        brief.topic || "Writer’s choice",
+        batch.data.feedback,
+      ]
+        .filter(Boolean)
+        .join(" · ");
+      $("sourceList").replaceChildren(el("p", research.text));
+      $("refs").hidden = !research.links.length;
+      for (const link of research.links) {
+        if (!/^https:\/\//.test(link.url)) continue;
+        let a = el("a", link.title || link.url);
+        a.href = link.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        $("sourceList").append(a, el("br"));
       }
+      $("cards").replaceChildren();
+      options.forEach((opt, i) => {
+        const card = el(
+          "article",
+          null,
+          "paper" + (options.length === 1 ? " one" : ""),
+        );
+        card.append(
+          el(
+            "div",
+            (options.length === 1 ? "Revision" : "Option " + (i + 1)) +
+              " · " +
+              (opt.payoff === "visual" ? "Visual reveal" : "Spoken ending"),
+            "k",
+          ),
+          el("h2", opt.title),
+          el("p", opt.situation),
+        );
+        for (const l of opt.lines)
+          card.append(
+            el("div", display(l.who), "who"),
+            el("p", l.line, "words"),
+          );
+        if (opt.reveal) card.append(el("p", opt.reveal, "box"));
+        let why = el("details");
+        why.append(el("summary", "Why it lands"), el("p", opt.note, "tip"));
+        const field = el("textarea");
+        field.placeholder = "Keep the setup, but change…";
+        field.maxLength = 900;
+        field.setAttribute("aria-label", "Notes for " + opt.title);
+        const notes = el("details");
+        notes.append(
+          el("summary", "Give Astra notes"),
+          field,
+          button(
+            "Write a revision",
+            () => {
+              if (!field.value.trim()) return field.focus();
+              pitch(brief, compact(opt), field.value.trim());
+            },
+            "wide",
+          ),
+        );
+        const approve = button(
+          "Approve & produce →",
+          () =>
+            task("Creating the HappyWan prompt and TikTok copy…", async () => {
+              const result = await api("produce", {
+                id: batch.id,
+                index: i,
+                approved: true,
+              });
+              rows = [result, ...rows.filter((r) => r.id !== result.id)];
+              $("search").value = "";
+              select(result);
+              view("desk");
+              say("Saved in your production library");
+            }),
+          "hot wide",
+        );
+        card.append(
+          why,
+          notes,
+          approve,
+          button(
+            "Copy script",
+            () =>
+              copy(
+                [
+                  opt.title,
+                  opt.situation,
+                  ...opt.lines.map((l) => display(l.who) + ": " + l.line),
+                  opt.reveal,
+                ]
+                  .filter(Boolean)
+                  .join("\n\n"),
+              ),
+            "wide",
+          ),
+        );
+        $("cards").append(card);
+      });
     }
     $("brief").onsubmit = (e) => {
       e.preventDefault();
-      pipeline(false);
+      const brief = Object.fromEntries(
+        ["topic", "tone", "punchline", "language", "seconds", "ending"].map(
+          (k) => [k, $(k).value.trim()],
+        ),
+      );
+      brief.web = $("web").checked;
+      pitch(brief);
     };
-    $("rewrite").onclick = () => pipeline(true);
+    $("rewrite").onclick = () =>
+      pitch(
+        d.brief,
+        compact(d),
+        $("feedback").value.trim() ||
+          "Give this scene a different, stronger ending.",
+      );
     $("rememberBtn").onclick = () => $("save").click();
     const sections = {
       story: "How we met & life together",
@@ -1262,7 +1461,7 @@
       $("storySave").disabled = true;
       try {
         await api("storySave", { data: profileDraft });
-        pending = {};
+
         $("bible").close();
         say("Story saved for future scripts");
       } catch (err) {
