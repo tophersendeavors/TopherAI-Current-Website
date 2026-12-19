@@ -529,8 +529,18 @@
             id="pass"
             autocomplete="current-password" /></label
         ><button class="primary wide">Open studio &nbsp; →</button>
+        <button type="button" class="wide" id="forgotPass">Forgot password? Send reset link</button>
         <p id="authError" role="alert"></p>
         <small>Private workspace · Topher AI</small>
+      </form>
+      <form id="recoveryForm" class="paper" hidden>
+        <h2>Set a new password</h2>
+        <p>Choose a new password for your account.</p>
+        <label>New password<input id="newPass" required type="password" minlength="8" autocomplete="new-password" /></label>
+        <label>Confirm new password<input id="confirmPass" required type="password" minlength="8" autocomplete="new-password" /></label>
+        <button class="primary wide" id="savePass">Update password</button>
+        <p id="recoveryError" role="alert"></p>
+        <button type="button" class="wide" id="cancelRecovery">Back to sign in</button>
       </form>
     </section>
     <section hidden id="room">
@@ -1500,6 +1510,78 @@
         $("storySave").disabled = false;
       }
     };
-    if (session) openRoom();
+    // Request an app-specific recovery link rather than using the shared project default.
+    const recoveryRedirect = "https://topherai.com/skit-studio/";
+    $("forgotPass").onclick = async () => {
+      const email = $("email");
+      if (!email.reportValidity()) return;
+      $("forgotPass").disabled = true;
+      $("authError").textContent = "Requesting a reset link…";
+      try {
+        const r = await fetch(base + "/auth/v1/recover?redirect_to=" + encodeURIComponent(recoveryRedirect), {
+          method: "POST",
+          headers: { apikey, "Content-Type": "application/json" },
+          body: JSON.stringify({ email: email.value.trim() }),
+        });
+        if (!r.ok) throw Error("Unable to request a reset link. Please wait a moment and try again.");
+        $("authError").textContent = "If an account exists for this address, check your email for a new reset link.";
+      } catch (err) {
+        $("authError").textContent = err.message;
+      } finally {
+        $("forgotPass").disabled = false;
+      }
+    };
+    const recoveryParams = new URLSearchParams(location.hash.slice(1));
+    let recoveryToken = null;
+    const recoveryError = recoveryParams.has("error") || recoveryParams.has("error_code");
+    const isRecovery = recoveryParams.get("type") === "recovery" && !!recoveryParams.get("access_token");
+    if (recoveryError || isRecovery) {
+      recoveryToken = isRecovery ? recoveryParams.get("access_token") : null;
+      history.replaceState(null, "", location.pathname + location.search);
+      session = null;
+      sessionStorage.removeItem("takeTwo");
+      if (isRecovery && !recoveryError) {
+        $("login").hidden = true;
+        $("recoveryForm").hidden = false;
+      } else {
+        recoveryToken = null;
+        $("authError").textContent = "That reset link is invalid or expired. Enter your email and request a new one.";
+      }
+    } else if (session) openRoom();
+    function exitRecovery(message) {
+      recoveryToken = null;
+      $("newPass").value = $("confirmPass").value = "";
+      $("recoveryError").textContent = "";
+      $("recoveryForm").hidden = true;
+      $("login").hidden = false;
+      $("authError").textContent = message;
+    }
+    $("cancelRecovery").onclick = () => exitRecovery("Enter your account details or request a new reset link.");
+    $("recoveryForm").onsubmit = async (e) => {
+      e.preventDefault();
+      if (!recoveryToken || $("newPass").value !== $("confirmPass").value) {
+        $("recoveryError").textContent = recoveryToken ? "The passwords do not match." : "Request a new reset link.";
+        return;
+      }
+      $("savePass").disabled = $("cancelRecovery").disabled = true;
+      $("recoveryError").textContent = "Updating password…";
+      try {
+        const r = await fetch(base + "/auth/v1/user", {
+          method: "PUT",
+          headers: { apikey, authorization: "Bearer " + recoveryToken, "Content-Type": "application/json" },
+          body: JSON.stringify({ password: $("newPass").value }),
+        });
+        if (r.status === 401 || r.status === 403) {
+          exitRecovery("That reset link is no longer valid. Request a new one.");
+          return;
+        }
+        if (!r.ok) throw Error("Unable to update the password. Choose a stronger, different password or request a new link.");
+        exitRecovery("Password updated. Sign in with your new password.");
+      } catch (err) {
+        $("recoveryError").textContent = err.message;
+      } finally {
+        $("savePass").disabled = $("cancelRecovery").disabled = false;
+      }
+    };
   </script>
 </html>
