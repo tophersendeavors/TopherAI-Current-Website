@@ -627,9 +627,13 @@
             <option value="spoken">Spoken payoff</option>
           </select></label
         >
+        <label>Writing model<select id="writerModel">
+          <option value="gpt-6.3-astra">Astra (existing writer)</option>
+          <option value="gpt-6.2-sol">Sol (ChatGPT-style alternative)</option>
+        </select></label>
         <p>
           <small
-            >Astra writes three scripts. Choose one before creating the HappyWan
+            >The selected writer creates three scripts. Choose one before creating the HappyWan
             prompt and TikTok copy. Uses your OpenAI API account. No video
             generation or posting.</small
           >
@@ -702,12 +706,12 @@
               ><button id="rememberBtn">Save feedback</button>
             </details>
             <details>
-              <summary>Give Astra notes</summary>
+              <summary>Give the writer notes</summary>
               <textarea
                 id="feedback"
                 placeholder="Keep the setup. Give Chris a sharper comeback."
               ></textarea
-              ><button id="rewrite">Send notes to Astra</button>
+              ><button id="rewrite">Send notes to writer</button>
             </details>
             <details>
               <summary>Production & credits</summary>
@@ -1288,10 +1292,10 @@
     function pitch(brief, draft, feedback) {
       return task(
         draft
-          ? "Astra is revising this script…"
+          ? "The writer is revising this script…"
           : brief.web
             ? "Researching and writing three options…"
-            : "Astra is writing three different scenes…",
+            : "The writer is writing three different scenes…",
         async () => {
           const batch = await api("pitch", { brief, draft, feedback });
           if (!batches.length) {
@@ -1328,6 +1332,7 @@
         ),
       );
       $("summary").textContent = [
+        batch.data.writer === "gpt-6.2-sol" ? "Sol" : batch.data.writer === "gpt-6.3-astra" ? "Astra" : batch.data.writer,
         brief.tone,
         brief.seconds + "s",
         brief.language,
@@ -1378,7 +1383,7 @@
         field.setAttribute("aria-label", "Notes for " + opt.title);
         const notes = el("details");
         notes.append(
-          el("summary", "Give Astra notes"),
+          el("summary", "Give the writer notes"),
           field,
           button(
             "Write a revision",
@@ -1432,7 +1437,7 @@
     $("brief").onsubmit = (e) => {
       e.preventDefault();
       const brief = Object.fromEntries(
-        ["topic", "tone", "punchline", "language", "seconds", "ending"].map(
+        ["topic", "tone", "punchline", "language", "seconds", "ending", "writerModel"].map(
           (k) => [k, $(k).value.trim()],
         ),
       );
