@@ -509,8 +509,7 @@
         <div class="k">Chris & Andrés &nbsp; / &nbsp; Private studio</div>
         <h1>The writers’<br />room<i>.</i></h1>
         <p>
-          Find a setup, land the punchline, and leave three seconds for the
-          kiss.
+          Find a setup, land the punchline, and end on the strongest beat.
         </p>
       </div>
       <form id="login" class="paper">
@@ -631,12 +630,29 @@
           >
         </div>
         <label
-          >Ending<select id="ending">
+          >Payoff<select id="ending">
             <option value="auto">Let the writer decide</option>
             <option value="visual">Visual reveal</option>
             <option value="spoken">Spoken payoff</option>
           </select></label
         >
+        <label>Final beat<select id="finalBeat">
+          <option value="auto">Let the writer decide</option>
+          <option value="deadpan">Deadpan camera look</option>
+          <option value="cut">Immediate comedic cut</option>
+          <option value="quiet">Quiet reaction</option>
+          <option value="affectionate">Affectionate ending</option>
+        </select></label>
+        <label>Recurring series (optional)<input id="series" list="seriesIdeas" maxlength="100" placeholder="Standalone skit if blank" /></label>
+        <datalist id="seriesIdeas">
+          <option value="The Toilet Paper Chronicles"></option>
+          <option value="Lost in Translation"></option>
+          <option value="Dating Across Generations"></option>
+          <option value="The 9 PM Club"></option>
+          <option value="Vegan With Andrés"></option>
+          <option value="Dating an Older Man"></option>
+          <option value="The Long-Distance Diaries"></option>
+        </datalist>
         <label>Writing model<select id="writerModel">
           <option value="gpt-6.3-astra">Astra (existing writer)</option>
           <option value="gpt-6.2-sol">Sol (ChatGPT-style alternative)</option>
@@ -880,7 +896,7 @@
       $("shelf").replaceChildren();
       $("count").textContent = rows.length + " scripts";
       for (let r of rows.filter((r) =>
-        JSON.stringify([r.data.title, r.data.lines, r.data.status])
+        JSON.stringify([r.data.title, r.data.series, r.data.lines, r.data.status])
           .toLowerCase()
           .includes($("search").value.toLowerCase()),
       )) {
@@ -894,7 +910,7 @@
         b.append(
           el(
             "small",
-            r.data.status +
+            r.data.status + (r.data.series ? " · " + r.data.series : "") +
               (r.data.rating ? " · " + r.data.rating : "") +
               " · " +
               r.data.brief.seconds +
@@ -937,6 +953,18 @@
       $("saved").textContent = "Unsaved";
       meter();
     }
+    const endingSeconds = {deadpan: 2, cut: 1, quiet: 2, affectionate: 3};
+    const endingLabels = {deadpan: "Deadpan camera look", cut: "Immediate comedic cut", quiet: "Quiet reaction", affectionate: "Affectionate ending"};
+    const finalBeatFor = (o) => Object.hasOwn(endingSeconds, o.finalBeat) ? o.finalBeat : "affectionate";
+    const endBudget = (o) => endingSeconds[finalBeatFor(o)] + (o.payoff === "visual" ? 2 : 0);
+    function endingDirection(o) {
+      switch (finalBeatFor(o)) {
+        case "deadpan": return "Chris looks straight into the camera with a completely understated, expressionless deadpan look. Hold for two seconds, then cut. No kiss, smile, dialogue or extra beat.";
+        case "cut": return "End immediately after the payoff. No kiss, added reaction, dialogue or extra beat.";
+        case "quiet": return "Hold a natural silent reaction for two seconds, then end. No added dialogue or kiss.";
+        default: return o.staging === "call" ? "Hold the split screen. Andrés blows a kiss toward the camera. Chris gives a small smile. Reserve three seconds for this." : "Andrés leans over and kisses Chris on the cheek. Chris lets a small smile slip. Reserve three seconds for this.";
+      }
+    }
     function meter() {
       $("cost").textContent =
         Math.max(0, d.fast || 0) * 135 +
@@ -947,12 +975,12 @@
           (a, l) => a + l.line.trim().split(/\s+/).filter(Boolean).length,
           0,
         ),
-        s = Math.ceil(n / 2.6) + (d.payoff === "visual" ? 5 : 3);
+        s = Math.ceil(n / 2.6) + endBudget(d);
       $("pace").textContent =
         n +
         " words · ~" +
         s +
-        (d.payoff === "visual" ? "s with reveal and kiss" : "s with kiss") +
+        "s including " + (d.payoff === "visual" ? "reveal + " : "") + endingLabels[finalBeatFor(d)].toLowerCase() +
         (s > d.brief.seconds ? " · Shorten dialogue" : "");
       $("pace").className = "pill" + (s > d.brief.seconds ? " bad" : "");
     }
@@ -968,8 +996,8 @@
         "Instrumental background score for a " + seconds + "-second couple skit. " + cue,
         "Acoustic pop with a gentle bossa nova pulse. Open immediately with a four-note nylon guitar motif (G A B G, short short long long), soft upright bass and brushed percussion.",
         holiday ? "A hint of Christmas bells." : "",
-        "Keep the mix sparse under spoken voices. Thin out near " + (seconds-(visual?5:3)) + " seconds for the " + (visual?"silent reveal. A soft musical accent as it lands.":"punchline."),
-        "Reprise the motif softly over the final three seconds for the " + (d.staging==="call"?"blown kiss.":"cheek kiss.") + " Resolve cleanly. No vocals or humming."
+        "Keep the mix sparse under spoken voices. Thin out near " + (seconds-endBudget(d)) + " seconds for the " + (visual?"silent reveal. A soft musical accent as it lands.":"punchline."),
+        (finalBeatFor(d)==="affectionate" ? "Reprise the motif softly over the final three seconds for the affectionate ending." : finalBeatFor(d)==="cut" ? "End the score cleanly on the comedic cut; no musical tail." : finalBeatFor(d)==="deadpan" ? "Leave the two-second deadpan look musically sparse; cut cleanly without a romantic flourish." : "Resolve gently over the two-second quiet reaction.") + " No vocals or humming."
       ].filter(Boolean).join(" ");
     }
     function output() {
@@ -990,14 +1018,8 @@
           ? "SHOT 2 — SILENT REVEAL\nImmediately after the last spoken word, hold this reveal for two seconds. " +
             d.reveal +
             "\n\nSHOT 3 — REACTION\n"
-          : "") + (d.reaction ? d.reaction + " " : "");
-      const end =
-        d.staging === "call"
-          ? "Hold the split screen. Andres blows a kiss toward his phone. Chris gives a small smile. Leave three seconds for this."
-          : (d.reaction
-              ? ""
-              : "A quiet beat. The listener gives a tiny sideways glance. ") +
-            "Andres leans over and kisses Chris on the cheek. Chris lets a small smile slip. Reserve the final three seconds for this.";
+          : "") + (d.reaction && !["deadpan","cut"].includes(finalBeatFor(d)) ? d.reaction + " " : "");
+      const end = endingDirection(d);
       if (page === 0)
         return (
           d.title + "\n\n" + start + "\n\n" + spoken + "\n\n" + finish + end
@@ -1006,7 +1028,7 @@
         return (
           "@chris and @andres. Preserve both saved identities. Chris, 53, 5 feet 11 inches, 190 lbs, shaved head and short salt-and-pepper beard, broader build. Andres, 21, 5 feet 9 inches, 114 lbs, very slender. Standing on level ground Chris is two inches taller.\n\n" +
           start +
-          " Natural smartphone footage. Subtle expressions, no theatrical gestures. Only the speaker lip-syncs. Keep voices distinct throughout.\n\n" +
+          " Natural smartphone footage. Subtle expressions, no theatrical gestures. Only the speaker lip-syncs. Keep voices distinct throughout. Use the original saved voices associated with each tagged character; never synthesize substitutes.\n\n" +
           d.lines
             .map(
               (l) =>
@@ -1014,8 +1036,8 @@
                 l.who.toLowerCase() +
                 " (" +
                 (l.who === "Chris"
-                  ? "mature American male voice"
-                  : "young adult male voice with a natural Peruvian accent") +
+                  ? "original saved @chris voice"
+                  : "original saved @andres voice") +
                 ", " +
                 l.delivery +
                 ') says "' +
@@ -1132,9 +1154,7 @@
           ),
           el(
             "p",
-            d.staging === "call"
-              ? "Ending · Andrés blows a kiss toward his phone."
-              : "Ending · Andrés kisses Chris on the cheek.",
+            "Ending · " + endingLabels[finalBeatFor(d)] + (d.series ? " · " + d.series : ""),
             "box",
           ),
         );
@@ -1155,8 +1175,8 @@
             d,
             "reaction",
             d.payoff === "visual"
-              ? "Shot 3 · Reaction before the kiss"
-              : "Reaction before the kiss",
+              ? "Shot 3 · Reaction before final beat"
+              : "Reaction before final beat",
             o,
           );
         o.append(el("small", d.note));
@@ -1193,7 +1213,7 @@
           bar.append(el("b",label),button("Copy",()=>copy(value),"push plain"));
           o.append(bar,el("p",value,"box"));
         }
-        o.append(el("b","Suggested settings"),el("p","Instrumental on · Weirdness 20% · Style Influence 85%"),el("small","Generate in Suno separately. Trim to "+d.brief.seconds+" seconds and align the ending with the kiss in your edit."));
+        o.append(el("b","Suggested settings"),el("p","Instrumental on · Weirdness 20% · Style Influence 85%"),el("small","Generate in Suno separately. Trim to "+d.brief.seconds+" seconds and align the music with the approved final beat in your edit."));
       } else {
         if (d.research.angle)
           o.append(el("b", "Our angle"), el("p", d.research.angle, "box"));
@@ -1298,6 +1318,8 @@
       staging: d.staging,
       payoff: d.payoff || "spoken",
       reveal: d.reveal || "",
+      finalBeat: finalBeatFor(d),
+      series: d.series || d.brief?.series || "",
     });
     function pitch(brief, draft, feedback) {
       return task(
@@ -1347,6 +1369,7 @@
         brief.seconds + "s",
         brief.language,
         brief.topic || "Writer’s choice",
+        brief.series,
         batch.data.feedback,
       ]
         .filter(Boolean)
@@ -1373,7 +1396,7 @@
             "div",
             (options.length === 1 ? "Revision" : "Option " + (i + 1)) +
               " · " +
-              (opt.payoff === "visual" ? "Visual reveal" : "Spoken ending"),
+              (opt.payoff === "visual" ? "Visual reveal" : "Spoken payoff") + " · " + endingLabels[finalBeatFor(opt)] + (opt.series ? " · " + opt.series : ""),
             "k",
           ),
           el("h2", opt.title),
@@ -1434,6 +1457,7 @@
                   opt.situation,
                   ...opt.lines.map((l) => display(l.who) + ": " + l.line),
                   opt.reveal,
+                  endingDirection(opt),
                 ]
                   .filter(Boolean)
                   .join("\n\n"),
@@ -1447,7 +1471,7 @@
     $("brief").onsubmit = (e) => {
       e.preventDefault();
       const brief = Object.fromEntries(
-        ["topic", "tone", "punchline", "language", "seconds", "ending", "writerModel"].map(
+        ["topic", "tone", "punchline", "language", "seconds", "ending", "finalBeat", "series", "writerModel"].map(
           (k) => [k, $(k).value.trim()],
         ),
       );
@@ -1466,7 +1490,7 @@
       story: "How we met & life together",
       chris: "Chris",
       andres: "Andrés",
-      beats: "Recurring moments & signature ending",
+      beats: "Recurring series & ending preferences",
       taste: "What lands and what misses",
       limits: "Off limits",
     };
