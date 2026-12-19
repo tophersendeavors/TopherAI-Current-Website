@@ -643,7 +643,7 @@
           <option value="quiet">Quiet reaction</option>
           <option value="affectionate">Affectionate ending</option>
         </select></label>
-        <label>Recurring series (optional)<input id="series" list="seriesIdeas" maxlength="100" placeholder="Standalone skit if blank" /></label>
+        <label>Recurring series (optional)<input id="series" list="seriesIdeas" maxlength="100" placeholder="Leave blank for a fresh, standalone skit" /></label>
         <datalist id="seriesIdeas">
           <option value="The Toilet Paper Chronicles"></option>
           <option value="Lost in Translation"></option>
@@ -1294,7 +1294,13 @@
       $("steps").textContent = "";
       $("topic").focus();
     }
-    $("newBtn").onclick = start;
+    $("newBtn").onclick = () => {
+      $("topic").value = "";
+      $("series").value = "";
+      $("ending").value = "auto";
+      $("finalBeat").value = "auto";
+      start();
+    };
     $("back").onclick = () => view(activeSet ? "board" : "desk");
     $("libraryBtn").onclick = () => view("desk");
     $("ideas").onclick = () =>
