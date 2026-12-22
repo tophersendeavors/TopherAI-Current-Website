@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' blob: data:; img-src blob: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="robots" content="noindex,nofollow,noarchive"><title>DialTrace · Water meter comparison | Topher AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f4;color:#112f35;font:15px/1.5 system-ui,sans-serif}main,header{width:min(1010px,92vw);margin:auto}header,.bar,.row,.stat{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:24px 0 18px;border-bottom:1px solid #cad9d7}.brand{display:flex;align-items:center;gap:10px;font-size:23px;letter-spacing:-1px;font-weight:750}.brand svg{width:35px}.sub,small,footer{font-size:13px;color:#49686b}.bar{padding:25px 0 19px;flex-wrap:wrap}h1,h2,p{margin:0}h1{font-size:clamp(25px,4vw,34px);letter-spacing:-1.3px;line-height:1.25}h2{font-size:19px;letter-spacing:-.4px}.bar p{margin-top:4px}.actions{display:flex;gap:8px;flex-wrap:wrap}button,input{font:inherit;color:inherit}button{cursor:pointer;background:white;border:1px solid #bad0ce;border-radius:9px;font-weight:650;padding:10px 15px;font-size:14px}button:hover{box-shadow:inset 0 0 0 1px #236c67}button:disabled{opacity:.48;cursor:default}.main{background:#086d65;color:white;border-color:#086d65}.result{border-radius:18px;background:#0f333a;color:white;padding:22px 26px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px}.result p{color:#d2e7e6;font-size:14px}.cap{font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:1.5px}.result .cap{color:#80e5ce}#big{font-weight:650;font-size:clamp(26px,4vw,39px);line-height:1.2;letter-spacing:-1.2px;margin:6px 0}.chart{border-left:1px solid #436269;padding-left:25px}.line{height:8px;border-radius:6px;background:#385960;overflow:hidden;margin:5px 0 12px}.fill{background:#ffb578;height:100%}.later{background:#77e1c9}.row{font-size:13px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}article,details,.job{background:white;border:1px solid #d5e1df;border-radius:16px;padding:18px;min-width:0}.tag{color:#80532d;background:#fff1d9;font-weight:650;font-size:12px;padding:4px 9px;border-radius:6px}.real{color:#066259;background:#def6f0}.pic{margin:13px 0 8px;background:#e4ecea;border-radius:10px;overflow:hidden;position:relative}canvas{width:100%;height:auto;display:block}.pick{cursor:crosshair;touch-action:manipulation}.legend{display:flex;justify-content:center;gap:18px;font-size:12px;color:#486669}.legend span:before{content:"";display:inline-block;width:16px;border-top:2px dashed #0a807a;vertical-align:middle;margin-right:6px}.legend span+span:before{border-top:3px solid #d23030}.stat{align-items:flex-start;margin:13px 0 6px}.stat b{display:block;font:650 23px/1.15 system-ui;letter-spacing:-.8px}.stat div:last-child{text-align:right}.status{min-height:43px;color:#476567;font-size:13px;margin:10px 0}.error{color:#9f3728}.load{width:100%}.pickrow{display:flex;gap:7px}.pickrow button+button{white-space:nowrap}.job{display:grid;grid-template-columns:1fr 1fr;gap:15px}label{display:block;font-size:13px;font-weight:600}input{border:1px solid #b9cecc;background:#fbfdfd;border-radius:7px;width:100%;padding:9px;margin-top:4px;font-weight:400;font-size:16px}.job small{grid-column:1/-1}details{margin:14px 0;font-size:14px}summary{cursor:pointer;font-weight:650}li{margin:6px 0}ol{padding-left:20px}footer{padding:5px 0 30px}a{color:#086d65}.hide,[hidden]{display:none!important}.print{display:none}
+@media(max-width:680px){.result,.cards,.job{grid-template-columns:1fr}.chart{border:0;padding:0}.result{padding:20px;gap:16px}.bar{padding:18px 0}header{padding:12px 0}.sub{font-size:12px}article{padding:14px}.stat b{font-size:21px}.job{gap:9px}.actions{width:100%}.actions button{flex:auto}}
+@media print{body{background:white;font-size:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}main,header{width:100%}header,.bar{padding:8px 0}.cards{grid-template-columns:1fr 1fr;margin:9px 0}.result{grid-template-columns:1fr 1fr;padding:16px}.actions,button,details,.job,.ui{display:none!important}.print{display:block;margin:10px 0;overflow-wrap:anywhere}.stat b{font-size:18px}article{padding:12px}.status{margin:4px 0;min-height:0}footer{font-size:11px}.pic{margin:8px 0}.result p{font-size:12px}#big{font-size:26px}article,footer,.result{break-inside:avoid}}
+.test{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:16px 0}.test a{font-weight:600;text-underline-offset:3px}.test #run{color:#055e55;border-color:#7abdb6;background:#e2f5f1}.actions{align-items:center}
+#exportMsg:not(:empty){margin:0 0 12px;color:#076257;font-weight:600;font-size:14px}
+@media(max-width:680px){.test .sub{line-height:1.75}.job input{min-width:0}.job label{min-width:0}.test{gap:6px}}
+@media print{.test{display:none}}
+</style></head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#086d65"/><path d="M8 26a13 13 0 1 1 24 0" stroke="white" stroke-width="3" fill="none"/><path d="M20 23l7-10" stroke="#ffbc82" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="23" r="3.5" fill="#ffbc82"/></svg>DialTrace</div><span class="sub">Topher AI · Test version</span></header>
+<main>
+<div class="bar"><div><h1>Water meter comparison</h1><p class="sub ui">Compare the red hand on the same dial before and after a repair.</p></div><div class="actions"><button id="print">Print</button><button class="main" id="pdf">Download PDF</button></div></div>
+<div id="exportMsg" class="ui" role="status"></div>
+<div id="report" class="print"></div>
+<section class="result" aria-live="polite"><div><div id="mode" class="cap"></div><div id="big"></div><p id="note"></p></div><div class="chart" id="chart"></div></section>
+<div class="test ui">
+<div class="actions"><button id="run">Run test clips</button><button id="demo">Reset demo</button></div>
+<div class="sub">Download the <a href="DialTrace-Before.mp4" download>before video</a>, <a href="DialTrace-After.mp4" download>after video</a> or <a href="DialTrace-Pilot.pdf" download>pilot flyer (PDF)</a></div>
+</div>
+<div class="cards" id="cards"></div>
+<section class="job">
+<label>Company or job number (optional)<input id="job" placeholder="Shown on your report" maxlength="80"></label>
+<label>US gallons per full turn (optional)<input type="number" id="scale" step="any" min="0" placeholder="Only if verified for this meter"></label>
+<small id="flow">Leave the scale blank to compare movement without converting to water volume.</small>
+</section>
+<details open><summary>How to film a useful comparison</summary>
+<ol><li>Use one accessible analog meter with a single long red sweep hand. This version cannot read digital screens, small spinning triangles or black hands.</li>
+<li>Keep all other water use off during each test. Film the face straight on for 20–60 seconds at normal speed. Brace the camera in place, show the full dial and avoid reflections. Keep the same conditions for both clips.</li>
+<li>Choose the before clip. Tap the center of the pivot, then the outer end of the red hand. Repeat with the after clip. Check that the dashed start line and the last frame make sense before saving.</li></ol>
+<p>Only the first 60 seconds are sampled. Files stay in this browser tab. Refreshing clears the session. Use a browser-playable video such as H.264 MP4.</p>
+</details>
+<footer>Experimental optical measurement. A short recording cannot establish a leak, verify a repair or rule out intermittent flow. Camera movement, reflections, other water use and very slow or fast rotation may affect results. Keep the original clips and repair invoice. This report is not a utility certification. <a href="https://www.epa.gov/watersense/current-winter-2023" target="_blank" rel="noopener noreferrer">EPA guidance on longer meter checks</a></footer>
+</main>
+<script>
+"use strict";
+const $=s=>document.getElementById(s), pi=Math.PI, rad=pi/180, wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
+const median=a=>{let b=[...a].sort((x,y)=>x-y);return (b[b.length>>1]+b[(b.length-1)>>1])/2};
+function fail(reason){throw Error(reason)}
+// Learn two red-excess clusters in a sector around the last measured angle.
+function needle(img,x,y,r,guess){
+ const {width:w,height:h,data:d}=img,points=[],hist=new Uint32Array(256);
+ for(let j=Math.max(0,Math.floor(y-r));j<Math.min(h,y+r);j++){
+  for(let i=Math.max(0,Math.floor(x-r));i<Math.min(w,x+r);i++){
+   let u=i+.5-x,v=j+.5-y,q=(u*u+v*v)/(r*r);
+   if(q<.105||q>.92)continue;
+   let a=wrap(Math.atan2(v,u)-guess);
+   if(Math.abs(a)>.55)continue;
+   let k=(j*w+i)*4,c=Math.max(0,d[k]-Math.max(d[k+1],d[k+2]));
+   hist[c]++;if(c>19)points.push([a,c,q]);
+  }
+ }
+ let lo=0,hi=140;
+ for(let n=0;n<8;n++){
+  let a=0,b=0,c=0,e=0;
+  for(let i=0;i<256;i++)if(i<(lo+hi)/2){a+=i*hist[i];b+=hist[i]}else{c+=i*hist[i];e+=hist[i]}
+  if(!e){hi/=2;continue}hi=c/e;lo=a/(b||1)
+ }
+ let cut=Math.max(20,(hi+lo)/2),bins=new Float64Array(111);
+ for(let [a,c] of points)if(c>=cut)bins[Math.round(55+a*100)]+=c;
+ let peak=-1,center=0;
+ for(let i=4;i<107;i++){let sum=0;for(let j=i-4;j<=i+4;j++)sum+=bins[j];if(sum>peak){peak=sum;center=(i-55)/100}}
+ let weight=0,sum=0,inner=0,outer=0;
+ for(let [a,c,q] of points)if(c>=cut&&Math.abs(a-center)<.105){let m=c*Math.sqrt(q);sum+=m*a;weight+=m;if(q<.39)inner++;else outer++}
+ if(hi-lo<24||inner<r*.24||outer<r*.24||Math.abs(center)>.39||!weight)fail("Red hand lost. Check the two points, lighting and camera stability.");
+ return guess+sum/weight
+}
+// A ring of fixed dial marks provides a check for unwanted camera movement.
+function ring(img,x,y,r){
+ let a=[],{width:w,height:h,data:d}=img;
+ for(let q of [1.06,1.15,1.24])for(let i=0;i<360;i++){
+ let u=Math.round(x+r*q*Math.cos(i*rad)),v=Math.round(y+r*q*Math.sin(i*rad));
+ if(u>=0&&v>=0&&u<w&&v<h)a.push(d[(v*w+u)*4+1])
+ }
+ let mean=a.reduce((m,v)=>m+v,0)/a.length;
+ return a.map(v=>v-mean)
+}
+function track(p,frame,t){
+ let {x,y,r}=p,ref=ring(frame,x,y,r);
+ if(!p.ref)p.ref=ref;
+ let diff=0,energy=0;
+ for(let i=0;i<ref.length;i++){diff+=(ref[i]-p.ref[i])**2;energy+=ref[i]**2+p.ref[i]**2}
+ if(energy<ref.length*110||diff>energy*.19)fail("Couldn’t confirm a steady dial. Include the rim markings and brace the camera.");
+ let a=needle(frame,x,y,r,p.a);
+ if(!p.samples.length&&Math.abs(a-p.a)>.18)fail("Select the outer tip of the long red hand.");
+ p.a=a;p.samples.push([t,a/rad])
+}
+function measure(s,r){
+ let n=s.length,secs=s[n-1][0]-s[0][0],start=s[0][1],end=s[n-1][1],delta=end-start;
+ let slopes=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(s[j][0]-s[i][0]>secs*.32)slopes.push((s[j][1]-s[i][1])/(s[j][0]-s[i][0]));
+ let m=median(slopes),intercept=median(s.map(([t,a])=>a-m*t)),errors=s.map(([t,a])=>Math.abs(a-m*t-intercept)),noise=median(errors);
+ let floor=Math.max(1,95/r,noise*6);
+ if(Math.max(...errors)>Math.max(2,Math.abs(m*secs)*.13)||noise>Math.max(.55,Math.abs(m*secs)*.045))fail("Uneven motion. Check for camera shake or other water use and repeat.");
+ let quiet=Math.abs(m*secs)<floor;
+ return {secs,start,end,delta,speed:quiet?null:Math.abs(m)*60,limit:floor*60/secs,n,sign:Math.sign(m)}
+}
+
+const names=["Before","After"],items=[],fmt=x=>Number(x.toFixed(2)).toLocaleString('en-US');
+let sample=true, flowText="";
+for(let i=0;i<2;i++){
+ let box=document.createElement("article");
+ box.innerHTML='<div class="row"><h2>'+names[i]+'</h2><span class="tag">Simulated</span></div><div class="pic"><canvas width="720" height="402" aria-label="'+names[i]+' meter"></canvas></div><div class="legend"><span>Start</span><span>Final hand</span></div><div class="stat"></div><div class="status" aria-live="polite"></div><div class="pickrow"><button class="load">Choose '+names[i].toLowerCase()+' clip</button><button hidden>Cancel</button></div><input hidden type="file" accept="video/*">';
+ $("cards").append(box);
+ let [load,undo]=box.querySelectorAll("button"),file=box.querySelector("input"),canvas=box.querySelector("canvas"),ctx=canvas.getContext("2d",{willReadFrequently:true});
+ let it={box,canvas,ctx,load,undo,file,id:i,status:box.querySelector(".status"),stat:box.querySelector(".stat"),tag:box.querySelector(".tag"),legend:box.querySelector(".legend"),token:0};
+ items.push(it);
+ load.onclick=()=>{file.value="";file.click()};
+ file.onchange=()=>{if(file.files[0])choose(it,file.files[0])};
+ undo.onclick=()=>{if(it.stage===2){it.stage=1;it.tag.textContent="Select pivot";restore(it);msg(it,"Tap the pivot at the center of the dial.");undo.textContent="Cancel"}else{clear(it);summary()}};
+ canvas.onclick=e=>{if(!it.stage)return;let b=canvas.getBoundingClientRect(),x=(e.clientX-b.left)*canvas.width/b.width,y=(e.clientY-b.top)*canvas.height/b.height;
+ if(it.stage===1){it.x=x;it.y=y;it.stage=2;it.tag.textContent='Select tip';mark(ctx,x,y,6);msg(it,"Now tap the outer tip of the long red hand.");undo.textContent="Undo tap";return}
+ let r=Math.hypot(x-it.x,y-it.y);
+ if(r<45||r>Math.min(it.x,it.y,canvas.width-it.x,canvas.height-it.y)*1.05)return msg(it,"Show the full dial at a larger size, then select its red tip.",true);
+ it.stage=0;canvas.className="";it.undo.textContent="Cancel";scan(it,{x:it.x,y:it.y,r,a:Math.atan2(y-it.y,x-it.x),samples:[]})
+ };
+}
+function msg(it,s,bad=false){it.status.textContent=s;it.status.className="status"+(bad?" error":"")}
+function mark(c,x,y,r){c.beginPath();c.arc(x,y,r,0,2*pi);c.fillStyle="#0b8b80";c.fill();c.lineWidth=2;c.strokeStyle="white";c.stroke()}
+function guide(c,p,start){
+ c.save();c.translate(p.x,p.y);c.rotate(start*rad);c.setLineDash([p.r*.04,p.r*.025]);c.strokeStyle="#03736c";c.lineWidth=Math.max(2,p.r*.019);c.beginPath();c.moveTo(.12*p.r,0);c.lineTo(p.r,0);c.stroke();mark(c,p.r,0,Math.max(4,p.r*.03));c.restore()
+}
+function illustration(c,ang){
+ c.save();let g=c.createLinearGradient(0,0,720,402);g.addColorStop(0,"#dbe6e2");g.addColorStop(1,"#b2c8c6");c.fillStyle=g;c.fillRect(0,0,720,402);
+ c.translate(360,201);
+ function circle(r,color){c.fillStyle=color;c.beginPath();c.arc(0,0,r,0,2*pi);c.fill()}
+ c.shadowColor="#122f3550";c.shadowBlur=20;c.shadowOffsetY=9;circle(189,"#203c43");c.shadowColor="transparent";circle(179,"#496168");circle(174,"#132b30");circle(168,"#fbf9ef");
+ for(let k=0;k<100;k++){
+ c.save();c.rotate(k*pi/50);c.fillStyle="#243c41";let b=k%10===0?4:2;c.fillRect(-b/2,-161,b,k%10===0?18:k%5===0?13:8);c.restore();
+ if(k%10===0){c.fillStyle="#263a3f";c.font="bold 22px system-ui";c.textAlign="center";c.textBaseline="middle";c.fillText(k/10,124*Math.sin(k*pi/50),-124*Math.cos(k*pi/50))}
+ }
+ c.font="bold 13px system-ui";c.fillStyle="#607579";c.fillText("D I A L T R A C E",0,-66);c.fillText("S A M P L E",0,73);
+ c.rotate(ang*rad);c.fillStyle="#db3932";c.beginPath();c.moveTo(-32,-7);c.lineTo(119,-4);c.lineTo(143,0);c.lineTo(119,4);c.lineTo(-32,7);c.fill();circle(16,"#243b41");circle(9,"#bbcac9");circle(4,"#405357");c.restore()
+}
+function drop(it){if(it.url){URL.revokeObjectURL(it.url);it.url=null}if(it.v){it.v.removeAttribute("src");it.v.load();it.v=null}it.initial=null}
+function clear(it){
+ it.token++;it.simulated=false;it.builtin=false;drop(it);it.data=null;it.stage=0;it.undo.hidden=true;it.load.disabled=false;it.canvas.className="";it.canvas.width=720;it.canvas.height=402;it.legend.hidden=true;it.stat.textContent="";it.tag.className="tag real";it.tag.textContent="Awaiting clip";it.undo.textContent="Cancel";
+ let c=it.ctx;c.fillStyle="#49686b";c.font="500 26px system-ui";c.textAlign="center";c.fillText("Choose a steady meter video",360,207);
+ msg(it,"Use the same meter and test conditions for both recordings.")
+}
+function finish(it,p){
+ let d=it.data=measure(p.samples,p.r);
+ guide(it.ctx,p,d.start);it.legend.hidden=false;
+ it.stat.innerHTML='<div><b>'+(d.speed===null?'Unresolved':fmt(d.speed)+'°/min')+'</b><small>Hand speed</small></div><div><b>'+fmt(Math.abs(d.delta))+'°</b><small>Travel in '+fmt(d.secs)+' s</small></div>';
+ msg(it,d.n+" frames · "+(d.speed===null?"Below this clip’s detection threshold ("+fmt(d.limit)+"°/min). Flow could still be present.":(d.sign>0?"Clockwise":"Counterclockwise")+" motion. Compare the dashed start line with the final hand."));
+ it.load.disabled=false;it.undo.hidden=false;it.undo.textContent="Clear";it.tag.textContent=sample||it.simulated?"Simulated":"Your video";it.tag.className=sample||it.simulated?"tag":"tag real";drop(it)
+}
+function demo(){
+ sample=true;$("job").value=$("scale").value="";
+ items.forEach((it,i)=>{
+ clear(it);let p={x:360,y:201,r:142,a:-52*rad,samples:[]};
+ for(let k=0;k<=30;k++){illustration(it.ctx,-52+(i?3:12)*k/30);track(p,it.ctx.getImageData(0,0,720,402),k)}
+ finish(it,p);it.undo.hidden=true
+ });summary()
+}
+function simulated(){return sample||items.some(it=>it.simulated)}
+function summary(){
+ let [a,b]=items.map(it=>it.data),ready=a&&b,opposite=ready&&a.speed&&b.speed&&a.sign!==b.sign;
+ $("mode").textContent=sample?"Simulated example · 30 seconds per clip":simulated()?"Simulated footage · Test run":"Your recordings · Optical estimate";
+ let title="Add both recordings",note="";
+ if(!sample)note=simulated()?"Review the progress of each simulated clip below.":"To compare motion, select the same red hand in both clips.";
+ if(ready){
+ if(opposite){title="Check direction";note="The hands moved in opposite directions. Check the dial and camera orientation."}
+ else if(!a.speed||!b.speed){title=a.speed?"After motion too small to measure":b.speed?"Only the after clip shows clear motion":"No clear motion in either clip";note="A percentage would be unreliable. Try longer footage. This does not establish zero flow."}
+ else{
+ let diff=(b.speed/a.speed-1)*100;
+ title=Math.abs(diff)<1?"Similar hand speeds":(diff<0&&diff<=-99.5?">99":Math.round(Math.abs(diff)))+"% "+(diff<0?"slower":"faster");
+ note=sample?"Try the two test videos below or choose your own clips. Your video stays in this tab.":simulated()?"Includes simulated footage. The two test videos are designed to show a 75% drop in hand speed.":"Estimated change in hand speed. Verify the same dial and no other water use before comparing."
+ }}
+ $("big").textContent=title;$("note").textContent=note;$("exportMsg").textContent="";$("pdf").disabled=$("print").disabled=!ready;
+ let top=Math.max(a?.speed||0,b?.speed||0,1);
+ $("chart").innerHTML=items.map((it,i)=>{let d=it.data;return '<div class="row"><b>'+names[i]+'</b><span>'+(d?d.speed?fmt(d.speed)+'°/min':"Unresolved":"No reading")+'</span></div><div class="line"><div class="fill '+(i?"later":"")+'" style="width:'+((d?.speed||0)/top*100)+'%"></div></div>'}).join("");
+ let scale=$("scale").valueAsNumber,flow=Number.isFinite(scale)&&scale>0&&ready&&!opposite?"Estimated US gal/hour at "+scale+" gal/turn  ·  "+items.map((it,i)=>names[i]+" "+(it.data.speed?(it.data.speed*scale/6).toPrecision(3):"unresolved")).join("  ·  ")+". Hand speed × gallons per turn × 60 ÷ 360.":"";
+ flowText=flow;$("flow").textContent=flow||($("scale").value&&!scale||scale<=0?"Enter a positive scale or leave it blank.":"Without a verified scale, compare hand speed only.");
+ $("report").textContent=[new Date().toLocaleDateString(),simulated()?"SIMULATED EXAMPLE":"",$("job").value,flow].filter(Boolean).join("  •  ");
+}
+function restore(it){it.ctx.putImageData(it.initial,0,0)}
+function wait(v,event,action){
+ return new Promise((resolve,reject)=>{
+ let timer=setTimeout(()=>done(false),10000);
+ function on(){done(true)}function error(){done(false)}
+ function done(ok){clearTimeout(timer);v.removeEventListener(event,on);v.removeEventListener("error",error);if(ok)resolve();else reject(Error("Couldn’t read this video. Try a shorter H.264 MP4."))}
+ v.addEventListener(event,on);v.addEventListener("error",error);action()
+ })
+}
+async function choose(it,file,builtin=false){
+ if(!builtin&&items.some(o=>o.builtin)){items.forEach(clear)}
+
+ if(sample){sample=false;items.forEach(clear);$("scale").value=""}else clear(it);
+ it.builtin=builtin;it.simulated=builtin||/^DialTrace-(Before|After)( \(\d+\))?\.mp4$/i.test(file?.name||"");
+ summary();let token=it.token;it.ctx.clearRect(0,0,720,402);msg(it,"Opening clip…");it.tag.textContent="Loading";it.undo.hidden=false;
+ try{
+ let v=it.v=document.createElement("video");v.muted=true;v.playsInline=true;v.preload="auto";it.url=builtin?null:URL.createObjectURL(file);
+ await wait(v,"loadeddata",()=>{v.src=builtin?"DialTrace-"+names[it.id]+".mp4":it.url;v.load()});if(token!==it.token)return;
+ if(!isFinite(v.duration)||v.duration<5||!v.videoWidth)fail("Select a clip at least 5 seconds long. Aim for 20–60 seconds.");
+ let k=Math.min(1,760/Math.max(v.videoWidth,v.videoHeight)),c=it.canvas;
+ c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);it.ctx.drawImage(v,0,0,c.width,c.height);it.initial=it.ctx.getImageData(0,0,c.width,c.height);
+ if(builtin){
+ if(c.width!==720||c.height!==402)fail("Unexpected test video size. Choose the clips manually.");
+ await scan(it,{x:360,y:201,r:142,a:-90*rad,samples:[]});return
+ }
+ it.stage=1;c.className="pick";it.tag.textContent="Select pivot";msg(it,"Tap the pivot at the center of the dial.");
+ }catch(e){if(it.token===token){clear(it);msg(it,e.message,true)}}
+}
+async function scan(it,p){
+ let token=it.token,v=it.v,w=it.canvas.width,h=it.canvas.height;
+ try{
+ it.load.disabled=true;it.tag.textContent="Measuring";let end=Math.min(60,v.duration-.12),n=Math.ceil(end*2);
+ restore(it);track(p,it.initial,0);
+ for(let k=1;k<=n;k++){
+ let t=end*k/n;await wait(v,"seeked",()=>v.currentTime=t);if(token!==it.token)return;
+ it.ctx.drawImage(v,0,0,w,h);track(p,it.ctx.getImageData(0,0,w,h),t);
+ if(k%4===0)msg(it,"Measuring the red hand… "+Math.floor(k/n*100)+"%");
+ }
+ finish(it,p);summary()
+ }catch(e){if(token!==it.token)return;it.load.disabled=false;it.stage=1;it.canvas.className="pick";restore(it);it.tag.textContent="Try again";msg(it,e.message+" Tap the pivot to retry or choose another clip.",true);summary()}
+}
+// Standalone local export. Render the report at 216 dpi on a US Letter page.
+function makeReportPDF({job, date, isDemo, title, note, flow, before, after}) {
+  const page = document.createElement("canvas");
+  page.width = 1836; page.height = 2376;
+  const ctx = page.getContext("2d"), ink="#10353b", teal="#006f66", slate="#436467";
+  ctx.scale(3,3);
+  function rect(x,y,w,h,color) {
+    ctx.fillStyle=color;ctx.fillRect(x,y,w,h);
+  }
+  function line(text,x,y,size,bold=false,color=ink,width=532,right=false) {
+    ctx.fillStyle=color;
+    ctx.font=(bold?"700 ":"400 ")+size+"px Arial, sans-serif";
+    ctx.textAlign=right?"right":"left";
+    ctx.fillText(String(text),x,y,width);
+  }
+  // Preserve long job names and numeric strings, splitting overlong words if needed.
+  function para(text,x,y,w,size,step,max,color=slate) {
+    ctx.font="400 "+size+"px Arial, sans-serif";
+    let rest=String(text||"").trim().replace(/\s+/g," ");
+    for(let n=1;n<=max&&rest;n++){
+      let end=rest.length;
+      while(end>1&&ctx.measureText(rest.slice(0,end)).width>w)end--;
+      if(end<rest.length&&n<max){
+        const space=rest.lastIndexOf(" ",end);
+        if(space>Math.floor(end*.55))end=space;
+      }
+      if(n===max)end=rest.length;
+      line(rest.slice(0,end),x,y+(n-1)*step,size,false,color,w);
+      rest=rest.slice(end).trim();
+    }
+  }
+  const fmt=n=>Number(n).toLocaleString("en-US",{maximumFractionDigits:2});
+  rect(0,0,612,792,"#ffffff");
+  rect(0,0,612,6,teal);
+  line("DialTrace",40,46,21,true,teal);
+  line(date||new Date().toLocaleDateString(),572,45,11,false,slate,235,true);
+  rect(40,60,532,1,"#c9dbd8");
+  line("Water meter comparison",40,94,25,true);
+  para(job||"Job reference not provided",40,114,532,11,14,2);
+  rect(40,143,532,111,ink);
+  line(isDemo?"SIMULATED EXAMPLE   /   TEST DATA":"HAND SPEED   /   OPTICAL ESTIMATE",57,165,10,true,"#87e6d1");
+  line(title||"Comparison",57,196,23,true,"#ffffff",497);
+  para(isDemo?"These simulated readings illustrate the comparison. They do not describe a physical meter.":note,57,216,497,10.5,14,3,"#dbefed");
+  [before,after].forEach((item,i)=>{
+    const x=40+i*274, img=item.canvas, w=258, h=168;
+    line(i?"After":"Before",x,284,15,true);
+    line(fmt(item.secs)+" s   /   "+item.n+" frames",x+w,284,10,false,slate,175,true);
+    const z=Math.min(w/img.width,h/img.height), iw=z*img.width, ih=z*img.height;
+    rect(x,296,w,h,"#e9f0ee");
+    ctx.drawImage(img,x+(w-iw)/2,296+(h-ih)/2,iw,ih);
+    const ok=Number.isFinite(item.speed)&&item.speed>0;
+    line(ok?fmt(item.speed)+"°/min":"Unresolved",x,492,19,true,teal,w);
+    line(ok?fmt(Math.abs(item.delta))+"° of travel  ·  "+(item.sign<0?"Counterclockwise":"Clockwise"):"Threshold   "+fmt(item.limit)+"°/min",x,512,11,false,slate,w);
+  });
+  line("The dashed line marks the start. The red hand shows the last sampled position.",40,539,10,false,slate);
+  rect(40,555,532,1,"#c9dbd8");
+  line(flow?"Flow estimate":"Reading the comparison",40,583,14,true);
+  para(flow||"The readings compare angular speed. Converting them to a volume of water requires a verified meter scale in gallons per full turn. An unresolved reading does not establish zero flow.",40,603,532,11,15,3);
+  line("Measurement limits",40,677,14,true);
+  para("Short clips cannot confirm a leak, verify a repair or rule out intermittent flow. Camera movement, reflections and other water use may affect results. Keep the original recordings and service records. This report is not a utility certification.",40,696,532,10.5,14,3);
+  rect(40,742,532,1,"#c9dbd8");
+  line("TOPHER AI   /   DIALTRACE",40,762,9,true,teal);
+  line(isDemo?"SIMULATED EXAMPLE   ·   1 / 1":"EXPERIMENTAL REPORT   ·   1 / 1",572,762,9,true,slate,290,true);
+
+  const jpg=page.toDataURL("image/jpeg",0.94);
+  if(!jpg.startsWith("data:image/jpeg;base64,"))throw new Error("JPEG export unavailable. Use Print / Save PDF.");
+  const raw=atob(jpg.slice(jpg.indexOf(",")+1)), bytes=new Uint8Array(raw.length);
+  for(let i=0;i<raw.length;i++) bytes[i]=raw.charCodeAt(i);
+  // PDF syntax is ASCII. Use byte offsets for every object, including the JPEG.
+  let length=0;
+  const parts=[], offsets=[];
+  function add(chunk){parts.push(chunk);length+=chunk.length}
+  function obj(id,body){offsets.push(length);add(id+" 0 obj\n"+body+"\nendobj\n")}
+  add("%PDF-1.4\n");
+  obj(1,"<< /Type /Catalog /Pages 2 0 R >>");
+  obj(2,"<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+  obj(3,"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /XObject << /I 4 0 R >> >> /Contents 5 0 R >>");
+  offsets.push(length);
+  add("4 0 obj\n<< /Type /XObject /Subtype /Image /Width "+page.width+" /Height "+page.height+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+bytes.length+" >>\nstream\n");
+  add(bytes);add("\nendstream\nendobj\n");
+  const draw="q\n612 0 0 792 0 0 cm\n/I Do\nQ\n";
+  obj(5,"<< /Length "+draw.length+" >>\nstream\n"+draw+"endstream");
+  const xref=length;
+  add("xref\n0 6\n0000000000 65535 f \n");
+  for(const off of offsets)add(String(off).padStart(10,"0")+" 00000 n \n");
+  add("trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF\n");
+  return new Blob(parts,{type:"application/pdf"});
+}
+
+$("run").onclick=()=>{
+ sample=false;items.forEach(clear);$("scale").value="";
+ items.forEach(it=>choose(it,null,true))
+};
+$("pdf").onclick=()=>{
+ if(items.some(it=>!it.data))return;
+ summary();
+ try{
+ const file=makeReportPDF({job:$("job").value.trim(),date:new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"}),isDemo:simulated(),title:$("big").textContent,note:$("note").textContent,flow:flowText,before:{...items[0].data,canvas:items[0].canvas},after:{...items[1].data,canvas:items[1].canvas}});
+ const href=URL.createObjectURL(file), a=document.createElement("a");
+ a.href=href;a.download="DialTrace-"+(simulated()?"Sample":"Report")+"-"+new Date().toLocaleDateString("sv-SE")+".pdf";
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(href),90000);
+ $("exportMsg").textContent="PDF prepared. Check your downloads or use Print to save a copy.";
+ }catch(e){$("exportMsg").textContent="This browser couldn’t generate the PDF. Use Print and select Save as PDF."}
+};
+$("scale").oninput=summary;$("job").oninput=summary;$("demo").onclick=demo;$("print").onclick=()=>{summary();window.print()};demo();
+</script></body></html>

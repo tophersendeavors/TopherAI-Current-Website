@@ -98,13 +98,33 @@ deployment:
     - /bin/mkdir -p /home/soluykqf/topherai.com/our-kitchen/assets/images
     - /bin/cp our-kitchen/assets/images/yo-egg-sunny-one-kitchen.png /home/soluykqf/topherai.com/our-kitchen/assets/images/yo-egg-sunny-one-kitchen.png
 
-    # DialTrace self-contained meter comparison and simulated test data.
-    - /usr/bin/test -s dialtrace/index.html
+    # DialTrace sales page, tester, form and demonstration files. Publish the page last.
     - /usr/bin/test -s dialtrace/DialTrace-After.mp4
     - /usr/bin/test -s dialtrace/DialTrace-Before.mp4
     - /usr/bin/test -s dialtrace/DialTrace-Pilot.pdf
+    - /usr/bin/test -s dialtrace/before.webp
+    - /usr/bin/test -s dialtrace/after.webp
+    - /usr/bin/test -s dialtrace/meter.webp
+    - /usr/bin/test -s dialtrace/sample-report.pdf
+    - /usr/bin/test -s dialtrace/sample-print.webp
+    - /usr/bin/test -s dialtrace/tool.html
+    - /usr/bin/test -s dialtrace/dial.svg
+    - /usr/bin/test -s dialtrace/request.php
+    - /usr/bin/test -s dialtrace/field.css
+    - /usr/bin/test -s dialtrace/field.js
+    - /usr/bin/test -s dialtrace/index.html
     - /bin/mkdir -p /home/soluykqf/topherai.com/dialtrace
-    - /bin/cp dialtrace/DialTrace-Pilot.pdf /home/soluykqf/topherai.com/dialtrace/DialTrace-Pilot.pdf
-    - /bin/cp dialtrace/DialTrace-Before.mp4 /home/soluykqf/topherai.com/dialtrace/DialTrace-Before.mp4
     - /bin/cp dialtrace/DialTrace-After.mp4 /home/soluykqf/topherai.com/dialtrace/DialTrace-After.mp4
+    - /bin/cp dialtrace/DialTrace-Before.mp4 /home/soluykqf/topherai.com/dialtrace/DialTrace-Before.mp4
+    - /bin/cp dialtrace/DialTrace-Pilot.pdf /home/soluykqf/topherai.com/dialtrace/DialTrace-Pilot.pdf
+    - /bin/cp dialtrace/before.webp /home/soluykqf/topherai.com/dialtrace/before.webp
+    - /bin/cp dialtrace/after.webp /home/soluykqf/topherai.com/dialtrace/after.webp
+    - /bin/cp dialtrace/meter.webp /home/soluykqf/topherai.com/dialtrace/meter.webp
+    - /bin/cp dialtrace/sample-report.pdf /home/soluykqf/topherai.com/dialtrace/sample-report.pdf
+    - /bin/cp dialtrace/sample-print.webp /home/soluykqf/topherai.com/dialtrace/sample-print.webp
+    - /bin/cp dialtrace/tool.html /home/soluykqf/topherai.com/dialtrace/tool.html
+    - /bin/cp dialtrace/dial.svg /home/soluykqf/topherai.com/dialtrace/dial.svg
+    - /bin/cp dialtrace/request.php /home/soluykqf/topherai.com/dialtrace/request.php
+    - /bin/cp dialtrace/field.css /home/soluykqf/topherai.com/dialtrace/field.css
+    - /bin/cp dialtrace/field.js /home/soluykqf/topherai.com/dialtrace/field.js
     - /bin/cp dialtrace/index.html /home/soluykqf/topherai.com/dialtrace/index.html
