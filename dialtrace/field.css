@@ -52,3 +52,14 @@ nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column
 .hero{padding:47px 0 80vw;min-height:0;display:block}.hero .intro{width:100%}.label,.hero .label{font-size:10.5px;letter-spacing:1.1px;gap:9px}.label i{width:21px;height:2px}h1{font-size:clamp(42px,11.63vw,76px);margin:18px 0;line-height:1.04}.hero p{font-size:17px;line-height:1.5;max-width:29em}.actions{margin-top:26px;gap:16px}.hero .actions{gap:18px}.hero .btn{min-height:50px;font-size:14px;padding-inline:15px;gap:9px}.watch{font-size:14px;gap:7px}.watch span{width:29px;height:29px}.watch svg{width:12px}.fine{font-size:12px;margin-top:15px;max-width:100%}.split{padding-block:60px;gap:32px}h2{margin:16px 0 19px;font-size:clamp(40px,9.2vw,56px)}.info>p,.perks li{font-size:16px}.finding{margin:26px 0 22px}.finding span{font-size:13px}.player{border-radius:14px;padding:20px 16px}.playerhead .smallcap{font-size:10px}.controls{gap:10px}.controls button{width:38px;height:38px}.controls output{font-size:11px}.half strong{font-size:23px}.half small{font-size:12px}.labelrow{font-size:14px}.port{width:84%;margin:15px auto}.pairs{padding:27px 0 20px}.steps li{padding-left:38px}.steps h3,.faq summary{font-size:18px}.steps p,.faq p,.request p{font-size:15px}.page a:first-child{width:84%}.page .enlarge{right:5%}.request{padding:24px 20px}.request h3{font-size:26px}.fields{grid-template-columns:1fr;gap:13px}.pilot h2{margin-bottom:22px}.amount span{font-size:17px}.amount b{font-size:54px}.faq{gap:5px}.foot div{width:100%;margin:10px 0 0}.foot span{margin-left:auto;font-size:13px}}
 @media(max-width:400px){.hero .actions{gap:13px}.watch{font-size:13px}.watch span{width:25px;height:25px}.hero .btn{font-size:13px;padding-inline:12px}.fine{max-width:24em}.hero .label{font-size:10px}.brand{font-size:20px}.nav{gap:7px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+/* Keep the form and its spacing within the dark section on stacked layouts. */
+@media(max-width:880px){.pilot .split{row-gap:34px}.fine{max-width:none}}
+@media(min-width:701px) and (max-width:1100px){
+ .mast:before{background-size:auto,auto,cover;background-position:center,center,48% 50%;background-color:#05100d}
+ .hero{padding-block:62px 72px}
+}
+@media(min-width:701px) and (max-width:880px){
+ .mast:before{background-size:auto,auto,auto 100%;background-position:center,center,59% 50%}
+ .hero p{max-width:19em}.fine{max-width:23em}.hero .actions{gap:16px}.hero .btn{padding:12px 14px;min-height:52px}.hero .watch{gap:7px}
+}
+@media(max-width:366px){.hero .actions{align-items:flex-start;gap:12px}.hero .btn{min-height:46px}.hero .watch{font-size:14px}.hero .label{letter-spacing:.6px}.hero{padding-top:35px}}
