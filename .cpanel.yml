@@ -97,3 +97,14 @@ deployment:
     - /usr/bin/test -s our-kitchen/assets/images/yo-egg-sunny-one-kitchen.png
     - /bin/mkdir -p /home/soluykqf/topherai.com/our-kitchen/assets/images
     - /bin/cp our-kitchen/assets/images/yo-egg-sunny-one-kitchen.png /home/soluykqf/topherai.com/our-kitchen/assets/images/yo-egg-sunny-one-kitchen.png
+
+    # DialTrace self-contained meter comparison and simulated test data.
+    - /usr/bin/test -s dialtrace/index.html
+    - /usr/bin/test -s dialtrace/DialTrace-After.mp4
+    - /usr/bin/test -s dialtrace/DialTrace-Before.mp4
+    - /usr/bin/test -s dialtrace/DialTrace-Pilot.pdf
+    - /bin/mkdir -p /home/soluykqf/topherai.com/dialtrace
+    - /bin/cp dialtrace/DialTrace-Pilot.pdf /home/soluykqf/topherai.com/dialtrace/DialTrace-Pilot.pdf
+    - /bin/cp dialtrace/DialTrace-Before.mp4 /home/soluykqf/topherai.com/dialtrace/DialTrace-Before.mp4
+    - /bin/cp dialtrace/DialTrace-After.mp4 /home/soluykqf/topherai.com/dialtrace/DialTrace-After.mp4
+    - /bin/cp dialtrace/index.html /home/soluykqf/topherai.com/dialtrace/index.html
